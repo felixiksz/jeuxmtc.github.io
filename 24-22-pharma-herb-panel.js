@@ -470,6 +470,7 @@
       textarea.addEventListener("input", () => {
         if(field === "esprit"){
           setStoredValue(ESPRIT_STORAGE_PREFIX, herb.id, textarea.value);
+          if(window.mtcFicheAdminSetField) window.mtcFicheAdminSetField("pharma", herb.id, "esprit", textarea.value);
         }
 
         if(field === "notes"){

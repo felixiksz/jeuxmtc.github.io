@@ -149,6 +149,10 @@
       || herbs.find(item => pinyin && cleanText(item.pinyin || "") === pinyin)
       || null;
   }
+  // l'esprit écrit dans la fiche de la substance (panneau de la fiche, mtc_pharma_herb_esprit_<id>)
+  function herbEspritOfFiche(id){
+    try{ return localStorage.getItem("mtc_pharma_herb_esprit_" + id) || ""; }catch(error){ return ""; }
+  }
   function getPharmaClassName(herb){
     const direct = cleanText(herb?.classe || herb?.className || "");
     if(direct) return direct;
@@ -287,7 +291,7 @@
       if(!rawId || seen.has(rawId)) return null;
       seen.add(rawId);
       const className = getPharmaClassName(fullHerb);
-      const summary = cleanText(saved[rawId] || fullHerb.esprit || "");
+      const summary = cleanText(saved[rawId] || herbEspritOfFiche(rawId) || fullHerb.esprit || "");
       return {
         id:"pharma:" + rawId,
         rawId,

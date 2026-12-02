@@ -240,6 +240,41 @@
     });
   }
 
+  // Enregistre un champ comme correction en attente (même effet que le formulaire « Corriger la fiche »).
+  // Sert à l'esprit tapé directement dans la fiche d'une substance : il est ainsi publié avec « Publier ».
+  function setField(domain, id, field, text){
+    if(!isAdmin()) return false;
+    const rec = recordOf(domain, id);
+    if(!rec) return false;
+    const value = String(text == null ? "" : text).replace(/\r\n?/g, "\n").replace(/\s+$/, "");
+    const cur = String(rec[field] == null ? "" : rec[field]).replace(/\s+$/, "");
+    if(same(value, cur)) return false;
+    LOCAL[domain][id] = LOCAL[domain][id] || {};
+    LOCAL[domain][id][field] = value;
+    applyAll();
+    if(same(LOCAL[domain][id][field], originalOf(domain, id, field)) && !(PUBLISHED[domain][id] && field in PUBLISHED[domain][id])) delete LOCAL[domain][id][field];
+    if(!Object.keys(LOCAL[domain][id]).length) delete LOCAL[domain][id];
+    saveLocal();
+    return true;
+  }
+  window.mtcFicheAdminSetField = setField;
+  // L'esprit déjà écrit dans les fiches de cet appareil (mtc_pharma_herb_esprit_<id>) devient une correction à publier.
+  function importEsprits(){
+    if(!isAdmin() || !Array.isArray(window.PHARMA_HERBS)) return 0;
+    let n = 0;
+    try{
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(!k || k.indexOf("mtc_pharma_herb_esprit_") !== 0) continue;
+        const v = localStorage.getItem(k) || "";
+        if(v.trim() && setField("pharma", k.slice("mtc_pharma_herb_esprit_".length), "esprit", v)) n++;
+      }
+    }catch(error){}
+    return n;
+  }
+  window.mtcFicheAdminImportEsprits = importEsprits;
+  if(document.readyState === "complete") importEsprits(); else window.addEventListener("load", importEsprits);
+
   // points : crochets déjà prévus dans 05-04-final-corrections.js
   window.renderMtcFullRecordEditor = function(domain, id){ return blockHtml(domain === "acupuncture" ? "points" : domain, id); };
   window.bindMtcFullRecordEditor = bind;

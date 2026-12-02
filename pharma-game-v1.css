@@ -1732,9 +1732,9 @@ html[data-study-domain="pharmacology"] .pharma-editable-esprit .pharma-editable-
 
 html[data-study-domain="pharmacology"] .pharma-editable-esprit .pharma-editable-textarea{
   min-height:115px !important;
-  font-size:1.18em !important;
-  line-height:1.28 !important;
-  font-weight:800 !important;
+  font-size:.95em !important;
+  line-height:1.4 !important;
+  font-weight:500 !important;
   color:var(--text-color) !important;
 }
 
