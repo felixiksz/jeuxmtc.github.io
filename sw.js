@@ -1,5 +1,5 @@
 /* Service worker — Connections MTC offline cache */
-const MTC_OFFLINE_VERSION = "v2.4-20261120-q";
+const MTC_OFFLINE_VERSION = "v2.4-20261120-s";
 const MTC_CACHE_NAME = "connections-mtc-" + MTC_OFFLINE_VERSION;
 const CORE_ASSETS = [
   "./",
@@ -121,7 +121,6 @@ const CORE_ASSETS = [
   "fonts/tomorrow-500-normal-latin.woff2",
   "notes-admin.js",
   "fiches-corrections.js",
-  "Import_tableau pharma_pro(1).json",
   "README_HORS_CONNEXION.txt",
   "README_PUBLICATION.txt",
   "audio-manifest.js",

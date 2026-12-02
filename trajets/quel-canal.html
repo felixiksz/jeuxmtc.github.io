@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quel canal ?</title>
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
-<link href="jeux-syndromes.css?v=20261124-a" rel="stylesheet">
+<link href="jeux-syndromes.css?v=20261203-a" rel="stylesheet">
 </head>
 <body>
 <main>
@@ -36,7 +36,7 @@
 <script src="../daily-streak-shared.js?v=20261006-a"></script>
 <script src="../beta-config.js?v=20261119-a"></script>
 <script src="../beta-gate.js?v=20261114-a"></script>
-<script src="jeux-syndromes.js?v=20261125-a"></script>
+<script src="jeux-syndromes.js?v=20261203-b"></script>
 <script>
 (function(){
   "use strict";
@@ -80,7 +80,7 @@
       return '<button type="button" class="pc' + (mk === "no" ? " mk-no" : "") + '" data-c="' + x + '" title="' + esc(NAMES[x]) + '" style="' + (on ? "background:" + col(x) + ";color:var(--page-bg);border-color:" + col(x) : "color:" + col(x)) + '"' + (R.done || (R.cOk && !on) ? " disabled" : "") + ">" + x + "</button>"; }).join("");
     const niv = NIV.map(([k, lab]) => { const mk = R.markN[k], on = R.nOk && k === R.n, off = R.done || (R.nOk && !on) || (R.cOk && k === "grand_luo" && !hasGL);
       return '<button type="button" class="pc' + (mk === "no" ? " mk-no" : "") + '" data-n="' + k + '" style="' + (on ? "background:var(--text-color);color:var(--page-bg)" : "color:var(--text-color)") + '"' + (off ? " disabled" : "") + ">" + esc(lab) + "</button>"; }).join("");
-    $("ans").innerHTML = R.done ? "" : '<p class="q">Quel canal ?</p><div class="row">' + canaux + '</div><p class="q">Quel vaisseau ?</p><div class="row">' + niv + "</div>";
+    $("ans").innerHTML = R.done ? "" : '<div class="row">' + canaux + '</div><div class="row">' + niv + "</div>";
     $("more").hidden = R.done || R.shown >= R.clues.length; $("give").hidden = R.done;
     $("res").innerHTML = R.msg;
     const rv = $("reveal");
@@ -114,7 +114,7 @@
       R.cOk = true; R.markC[x] = "ok";
       if(R.nOk) return finish(true);
       if(window.mtcPlayFx) window.mtcPlayFx("good");
-      R.msg = '<span class="ok">Oui.</span> C’est le canal ' + pill(x) + ". Et quel vaisseau ?";
+      R.msg = '<span class="ok">Oui.</span> C’est le canal ' + pill(x) + ".";
     }else{
       R.markC[x] = "no"; R.wrong++; if(window.mtcMiss) window.mtcMiss();
       R.msg = '<span class="no">Non :</span> ces signes ne sont pas ceux du canal ' + pill(x) + ".";
@@ -128,7 +128,7 @@
       R.nOk = true; R.markN[k] = "ok";
       if(R.cOk) return finish(true);
       if(window.mtcPlayFx) window.mtcPlayFx("good");
-      R.msg = '<span class="ok">Oui.</span> ' + esc(NIVNOM[k]) + ". Et quel canal ?";
+      R.msg = '<span class="ok">Oui.</span> ' + esc(NIVNOM[k]) + ".";
     }else{
       R.markN[k] = "no"; R.wrong++; if(window.mtcMiss) window.mtcMiss();
       R.msg = '<span class="no">Non :</span> pas ' + esc(NIVNOM[k].toLowerCase()) + ".";

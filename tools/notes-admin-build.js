@@ -1,5 +1,5 @@
 // Notes perso de l'admin à partager avec les contributeurs : tout ce qui, dans l'export du jeu, diffère du contenu
-// partagé (fiches publiées + fichier d'import commun), sans les images. Écrit notes-admin.js.
+// partagé (fiches publiées + fiches pharma complètes du jeu), sans les images. Écrit notes-admin.js.
 // usage : node tools/notes-admin-build.js <export.json> [--write]
 const fs = require("fs"), path = require("path");
 const ROOT = "C:/Users/papem/Desktop/Jeu/jeuxmtc_clean";
@@ -13,7 +13,8 @@ eval(fs.readFileSync(ROOT + "/fiches-corrections.js", "utf8"));
 try{ eval(fs.readFileSync(ROOT + "/fiches-ajouts.js", "utf8").split("(function(){")[0]); const A = window.MTC_FICHE_ADDITIONS || {}; window.MTC_FICHE_CORRECTIONS = window.MTC_FICHE_CORRECTIONS || {points:{}, pharma:{}}; ["points", "pharma"].forEach(d => Object.entries(A[d] || {}).forEach(([id, f]) => { window.MTC_FICHE_CORRECTIONS[d][id] = Object.assign({}, f, window.MTC_FICHE_CORRECTIONS[d][id] || {}); })); }catch(e){}
 const P = global.POINT_DETAILS, H = {}; (window.PHARMA_HERBS || []).forEach(h => { H[h.id] = h; });
 const corr = window.MTC_FICHE_CORRECTIONS || {points:{}, pharma:{}};
-const imp = JSON.parse(fs.readFileSync(ROOT + "/Import_tableau pharma_pro(1).json", "utf8")).pharmacology || {};
+eval(fs.readFileSync(ROOT + "/22-21-pharma-fiches-completes.js", "utf8"));
+const imp = window.MTC_PHARMA_FICHES || {};
 const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").replace(/[«»"’']/g, "").trim();
 const TRIVIAL = new Set(["", "aucune", "aucune.", "aucun", "-", "—", "rien", "aucune preparation particuliere."]);
 // partie propre à l'admin : texte entier si différent, reste seulement si le texte partagé y est inclus

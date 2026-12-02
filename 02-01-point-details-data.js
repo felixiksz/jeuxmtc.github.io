@@ -246,7 +246,7 @@ const POINT_DETAILS = {
     "actions": "➢ Désobstrue les canaux et active les luò-liaison. \n➢ Mobilise le qì pour soulager la douleur. \n➢ Clarifie la chaleur pour libérer la surface. \n➢ Disperse le vent pour libérer la surface. \n➢ Favorise l’ouïe et éclaircit la vue.",
     "indications": "• Syndrome externe : maladie fébrile sans transpiration, rhume sans transpiration, toux. \n• Troubles de la tête, du visage et des cinq organes sensoriels : céphalée, vertiges, congestion nasale, sinusite, surdité, acouphènes, déviation de la bouche et des yeux, glossodynie. \n• Troubles de l’estomac et des intestins : maux d’estomac, constipation, dysenterie. \n• Troubles gynécologiques : irrégularités menstruelles, dysménorrhées, aménorrhées, retard du travail, rétention placentaire, lochies persistantes, difficultés de lactation. \n• Spasmes du doigt et difficultés de flexion et d’extension, douleur du bras, paralysie de l’avant-bras.",
     "notes": "En tant que point yuán-source, permet de mobiliser le qì. \nLe shǒu yáng míng circule à proximité des yeux et des oreilles. \nDans l’holographie chinoise, ce point correspond à la zone des yeux et des oreilles. \n\nAttention : la puncture de ce point est contre-indiquée pendant la grossesse, sauf au moment du travail.\n\nVB20= vent de la tête avec des glaires / GI4 = vent de la tête sans glaires.",
-    "associations": "",
+    "associations": "- V 67 + V 60 + GI 4 : pour déclencher le travail d’accouchement.",
     "canal": "GI",
     "_source_sheet": "GI",
     "_source_row": 5
@@ -4843,6 +4843,7 @@ const POINT_DETAILS = {
     "categories_du_point": "- Point jīng-fleuve (经) et point feu.\n- Point étoile céleste de Mǎ Dān Yáng",
     "actions": "➢ Détend les tendons et active les liaisons \n➢ Désobstrue les canaux et active le sang \n➢ Apaise les spasmes et arrête l’épilepsie \n➢ Fortifie et renforce les lombes et les jambes\n➢ Clarifie la chaleur et stoppe la malaria",
     "indications": "- Céphalée, vertiges.\n- Douleurs oculaires, douleur de l’arcade sourcilière.\n- Épistaxis.\n- Raideur de la nuque, torticolis.\n- Douleur lombosacrée, névralgie sciatique.\n- Paralysie du membre inférieur.\n- Hémiplégie.\n- Gonflement et douleur du talon.\n- Épilepsie par frayeur, convulsions infantiles.\n- Dystocie (i.e. accouchement prolongé) (zhì chǎn 滞产), rétention de placenta.\n- Malaria.",
+    "associations": "- V 67 + V 60 + GI 4 : pour déclencher le travail d’accouchement.",
     "canal": "V",
     "_source_sheet": "V",
     "_source_row": 61
@@ -4953,6 +4954,7 @@ const POINT_DETAILS = {
     "actions": "➢ Clarifie la tête et chasse le vent \n➢ Désobstrue le nez et traite les yeux \n➢ Mobilise le qì et active le sang\n➢ Retourne le fœtus et accélère la naissance (i.e. accouchement)",
     "indications": "- Céphalée.\n- Obstruction nasale, épistaxis.\n- Douleur oculaire, douleur au canthus interne.\n- Dystocie (i.e. accouchement prolongé), accouchement difficile, rétention de\nplacenta, foetus dans le mauvais sens\n- Dysurie.\n-Spermatorrhées.\n- Sensation de chaleur sur la plante du pied.\n- Crampe musculaire du mollet.",
     "notes": "Attention : ne pas puncturer chez la femme enceinte.\n\n!! Moxibustion autorisée et effiacec à plus de 32 semaines de grossesse pour changer la position du fœtus; peut faciliter l’accouchement.",
+    "associations": "- V 67 + V 60 + GI 4 : pour déclencher le travail d’accouchement.",
     "canal": "V",
     "_source_sheet": "V",
     "_source_row": 68

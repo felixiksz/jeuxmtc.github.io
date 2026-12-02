@@ -415,14 +415,16 @@
     if(missing.length) renderSynthPrompt(missing);
     else startMemoGame(state.pairs);
   }
-  function renderSynthPrompt(missingPairs){
+  function renderSynthPrompt(missingPairs, editing){
     state.hasSession = true;
     state.phase = "prep";
     saveSession();
     document.body.classList.add("mtc-memo-prep-open");
     const allMissing = Array.isArray(missingPairs) ? missingPairs : state.pairs.filter(pair => !cleanText(pair.summary));
     const subject = isPharma() ? "substances" : "points";
-    const intro = isPharma()
+    const intro = editing
+      ? (isPharma() ? "Les synthèses utilisées dans le mémo. Modifie-les si tu veux, puis relance le mémo." : "Les localisations utilisées dans le mémo. Modifie-les si tu veux, puis relance le mémo.")
+      : isPharma()
       ? "Certaines substances n’ont pas encore de champ ESPRIT. Écris une synthèse courte pour lancer le mémo."
       : "Localisation manquante pour ces points : écris toi-même une courte description pour lancer le mémo.";
     const rows = allMissing.map(pair => {
@@ -440,7 +442,7 @@
         '<button type="button" data-memo-action="save-synth">Enregistrer et lancer</button>' +
         '<button type="button" data-memo-action="close" class="secondary">Retour</button>' +
       '</div>' +
-      '<div class="mtc-memo-prep-note">' + allMissing.length + ' ' + subject + ' à compléter.</div>' +
+      '<div class="mtc-memo-prep-note">' + allMissing.length + ' ' + subject + (editing ? '.' : ' à compléter.') + '</div>' +
       '<div class="mtc-memo-synth-list">' + rows + '</div>';
   }
   function saveSynthesesAndLaunch(){
@@ -568,7 +570,7 @@
       '<div class="mtc-memo-actions bottom">' +
         '<button type="button" data-memo-action="restart">Rejouer le mémo</button>' +
         '<button type="button" data-memo-action="close" class="secondary">Retour à la grille</button>' +
-        '<button type="button" data-memo-action="edit-synth" class="secondary memo-edit-synth">Synthèses</button>' +
+        '<button type="button" data-memo-action="edit-synth" class="secondary memo-edit-synth">' + (isPharma() ? "Synthèses" : "Localisations") + '</button>' +
       '</div>';
     renderColumnsBoard();
     updateScore();
@@ -590,7 +592,6 @@
       const pair = state.visiblePairs.find(item => item.id === found.id);
       if(!pair) return "";
       return '<article class="mtc-memo-found-pair" data-found-id="' + escapeHtml(pair.id) + '" style="--memo-match-hue:' + String(found.hue) + '">' +
-        '<span class="mtc-memo-found-badge">' + escapeHtml(found.label) + '</span>' +
         '<b>' + escapeHtml(pair.label) + '</b>' +
         (pair.summaryImage ? '<em class="has-image">' + summaryContentHtml(pair) + '</em>' : '<em>' + escapeHtml(pair.summary) + '</em>') +
       '</article>';
@@ -661,7 +662,7 @@
     const pair = state.visiblePairs.find(item => item.id === id);
     if(zone && pair){
       const summaryHtml = pair.summaryImage ? '<em class="has-image">' + summaryContentHtml(pair) + '</em>' : '<em>' + escapeHtml(pair.summary) + '</em>';
-      zone.insertAdjacentHTML("beforeend", '<article class="mtc-memo-found-pair" data-found-id="' + escapeHtml(pair.id) + '" style="--memo-match-hue:' + String(hue) + '"><span class="mtc-memo-found-badge">' + escapeHtml(label) + '</span><b>' + escapeHtml(pair.label) + '</b>' + summaryHtml + '</article>');
+      zone.insertAdjacentHTML("beforeend", '<article class="mtc-memo-found-pair" data-found-id="' + escapeHtml(pair.id) + '" style="--memo-match-hue:' + String(hue) + '"><b>' + escapeHtml(pair.label) + '</b>' + summaryHtml + '</article>');
     }
     resetMemoHint(null);
     if(GAMI){
@@ -726,7 +727,7 @@
     saveSession();
     renderMemoGame();
   }
-  function editSyntheses(){ renderSynthPrompt(state.pairs); }
+  function editSyntheses(){ renderSynthPrompt(state.pairs, true); }
   function toggleEasyMode(){
     state.easyMode = !state.easyMode;
     state.selectedName = null;

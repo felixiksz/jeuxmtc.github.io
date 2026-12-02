@@ -27,6 +27,7 @@
   .pts{ margin:0 0 6px; }
   .q{ font-family:'Libre Baskerville', Georgia, serif; font-size:1.02rem; margin:14px 0 8px; }
   .row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .row + .row{ margin-top:18px; }
   .pc{ font:800 .88rem 'Archivo', sans-serif; min-width:42px; padding:5px 10px; border-radius:999px; border:1.5px solid currentColor; background:var(--page-bg); cursor:pointer; }
   .pc:disabled{ opacity:.3; cursor:default; } .pc.mk-no{ opacity:.5; text-decoration:line-through; }
   .opt{ display:block; width:100%; text-align:left; font:inherit; color:inherit; background:none; border:0; border-top:1px solid var(--faint); padding:11px 2px; cursor:pointer; }

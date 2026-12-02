@@ -110,10 +110,6 @@
     const d = document.querySelector("#mtcPersonalDataStatus .mtc-status-dates");
     return d && d.textContent.trim() ? " (" + d.textContent.trim() + ")" : "";
   }
-  function noveltyButton(){
-    const b = byId("mtcPharmaImportNovelty");
-    return b && !b.disabled && b.classList.contains("visible") ? b : null;
-  }
   // publie soutiens.js sur le dépôt avec la clé GitHub de l'admin (la même que pour publier les fiches)
   async function editSupporters(){
     const cur = supporters().join(", ");
@@ -173,7 +169,7 @@
           : ["Équilibrer", "Rééquilibrer des canaux atteints selon les six systèmes de Dr Tán.", () => module("equilibrer"), "b"],
         (admin || isPublic("correspondance")) && ["Correspondance", "Un métro arrêté par des travaux : trouver la station où il peut prendre la correspondance.", () => { window.location.href = "trajets/correspondance.html"; }, "b"],
         // jeux sur les syndromes de l'Assistant et les trajets : admin seulement tant que « quelcanal » et « signetrajet » ne sont pas ouverts dans beta-config.js
-        !pharma && (admin || isPublic("quelcanal")) && ["Quel canal ?", "Des signes arrivent un par un : trouver le canal et le vaisseau.", () => { window.location.href = "trajets/quel-canal.html"; }, "b"],
+        !pharma && (admin || isPublic("quelcanal")) && ["Quel canal ?", "Des signes arrivent un par un : trouver le canal, puis son trajet.", () => { window.location.href = "trajets/quel-canal.html"; }, "b"],
         !pharma && (admin || isPublic("signetrajet")) && ["Signe ou trajet ?", "Où passe un canal, et quels canaux passent par une zone.", () => { window.location.href = "trajets/signe-trajet.html"; }, "b"]
       ],
       reviser: [

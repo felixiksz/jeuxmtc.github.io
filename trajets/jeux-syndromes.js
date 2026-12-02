@@ -24,8 +24,13 @@
   const b64 = s => decodeURIComponent(escape(atob(String(s).replace(/\n/g, ""))));
   const cfg = () => ({token:get("mtc_github_sync_token"), owner:get("mtc_github_sync_owner"), repo:get("mtc_github_sync_repo"), branch:get("mtc_github_sync_branch") || "main"});
   const configured = () => { const c = cfg(); return !!(c.token && c.owner && c.repo); };
+  // explication de parcours (« Plénitude 2 chemins vers la vessie : DM 1 … ») : elle décrit le trajet, pas le signe, on ne la montre pas
+  const PARCOURS = /(?:^|\s)\d+\s+(?:chemins?|voies?)|lien direct|croisement du canal/i;
+  const mecanisme = m => PARCOURS.test(m) ? "" : m;
   let DATA = null, loading = false, error = "";
   try{ DATA = JSON.parse(get(KEY) || "null"); }catch(e){}
+  // la copie gardée sur l'appareil a pu être faite avant ce filtre
+  if(DATA && DATA.canaux) Object.values(DATA.canaux).forEach(c => NIV.forEach(([n]) => (c[n] || []).forEach(l => { l.m = mecanisme(l.m || ""); })));
   async function read(c, path){
     const r = await fetch("https://api.github.com/repos/" + encodeURIComponent(c.owner) + "/" + encodeURIComponent(c.repo) + "/contents/" + path + "?ref=" + encodeURIComponent(c.branch),
       {headers:{"Authorization":"Bearer " + c.token, "Accept":"application/vnd.github+json"}, cache:"no-store"});
@@ -37,7 +42,7 @@
     const out = {code:d.code, nom:d.organe || "", pinyin:d.pinyin || ""};
     NIV.forEach(([n]) => {
       const v = d[n]; if(!v || !Array.isArray(v.lignes)) return;
-      out[n] = v.lignes.filter(l => l && l.symptome && !l.generique).map(l => ({t:clean(l.symptome), m:clean(l.mecanisme), pv:l.plein_vide || ""}));
+      out[n] = v.lignes.filter(l => l && l.symptome && !l.generique).map(l => ({t:clean(l.symptome), m:mecanisme(clean(l.mecanisme)), pv:l.plein_vide || ""}));
     });
     return out;
   }

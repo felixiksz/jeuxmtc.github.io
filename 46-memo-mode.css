@@ -358,7 +358,7 @@ body.mtc-memo-prep-open .mtc-memo-shell{
   position:relative;
   border:1px solid hsl(var(--memo-match-hue, 140) 70% 34% / .54);
   border-radius:14px;
-  padding:20px 8px 8px;
+  padding:8px;
   background:hsl(var(--memo-match-hue, 140) 78% 91% / .72);
   color:#111;
   box-shadow:0 5px 14px hsl(var(--memo-match-hue, 140) 70% 38% / .16);
@@ -557,7 +557,7 @@ body.mtc-memo-prep-open .mtc-memo-shell{
   }
   .mtc-memo-found-pair{
     border-radius:10px;
-    padding:17px 6px 6px;
+    padding:6px;
   }
   .mtc-memo-found-pair b{
     font-size:.62rem;

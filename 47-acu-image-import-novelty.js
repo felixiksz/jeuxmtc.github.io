@@ -1,14 +1,8 @@
 
-/* 47 — Image locale ACU + bouton nouveauté pharma */
+/* 47 — Image locale ACU */
 (function(){
   "use strict";
   const ACU_IMAGE_PREFIX = "mtc_point_image_";
-  const IMPORTED_KEY = "mtc_personal_data_status_imported_at";
-  const OFFICIAL_PHARMA_IMPORT_URLS = [
-    "Import_tableau%20pharma_pro(1).json",
-    "Import_tableau%20pharma_pro%281%29.json",
-    "Import_tableau pharma_pro(1).json"
-  ];
 
   function byId(id){ return document.getElementById(id); }
   function isPharma(){ return document.documentElement.getAttribute("data-study-domain") === "pharmacology"; }
@@ -126,111 +120,8 @@
     }
   }
 
-  function ensureNoveltyStyle(){
-    if(byId("mtcImportNoveltyStyle")) return;
-    const style = document.createElement("style");
-    style.id = "mtcImportNoveltyStyle";
-    style.textContent = `
-      #mtcPharmaImportNovelty{
-        position:fixed!important;
-        right:10px!important;
-        bottom:calc(env(safe-area-inset-bottom, 0px) + 18px)!important;
-        z-index:48!important;
-        display:none;
-        max-width:min(42vw, 360px)!important;
-        padding:2px 5px!important;
-        border:0!important;
-        background:transparent!important;
-        color:color-mix(in srgb, var(--text-color, #111) 72%, transparent)!important;
-        box-shadow:none!important;
-        font:600 10px/1.22 "Archivo", system-ui, sans-serif!important;
-        letter-spacing:.01em!important;
-        text-align:right!important;
-        text-transform:none!important;
-        opacity:.68!important;
-        cursor:pointer!important;
-      }
-      #mtcPharmaImportNovelty .novelty-word{
-        text-transform:uppercase!important;
-        letter-spacing:.02em!important;
-      }
-      html[data-study-domain="pharmacology"] body:not(.mtc-memo-open) #mtcPharmaImportNovelty.visible{display:block!important;}
-      #mtcPharmaImportNovelty:active{opacity:1!important;transform:translateY(1px);}
-      #mtcPharmaImportNovelty[disabled]{opacity:.9!important;cursor:progress!important;}
-      @media(max-width:699px){
-        #mtcPharmaImportNovelty{
-          right:12px!important;
-          bottom:calc(env(safe-area-inset-bottom, 0px) + 92px)!important;
-          font-size:9px!important;
-          max-width:calc(100vw - 24px)!important;
-          line-height:1.18!important;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-  function hasImported(){ return Boolean(storageGet(IMPORTED_KEY)); }
-  async function fetchOfficialPharmaImportText(){
-    let lastError = null;
-    for(const url of OFFICIAL_PHARMA_IMPORT_URLS){
-      try{
-        const response = await fetch(url, {cache:"no-store"});
-        if(!response.ok) throw new Error("HTTP " + response.status);
-        return await response.text();
-      }catch(error){
-        lastError = error;
-      }
-    }
-    throw lastError || new Error("Fichier introuvable");
-  }
-  async function importOfficialPharmaFromRoot(button){
-    const message = byId("message");
-    if(button && button.dataset.loading === "1") return;
-    if(button){
-      button.dataset.loading = "1";
-      button.disabled = true;
-      button.innerHTML = "✷<span class=\"novelty-word\">NOUVEAUTÉ</span> : ajout en cours…";
-    }
-    if(message) message.textContent = "Import des fiches détaillées…";
-    try{
-      const text = await fetchOfficialPharmaImportText();
-      const file = new File([text], "Import_tableau pharma_pro(1).json", {type:"application/json"});
-      if(typeof window.importPersonalNotesFromFile !== "function") throw new Error("Fonction d'import introuvable");
-      window.importPersonalNotesFromFile({files:[file], value:""});
-    }catch(error){
-      console.error(error);
-      if(message) message.textContent = "Import impossible : fichier JSON introuvable au root.";
-      if(button){
-        button.dataset.loading = "0";
-        button.disabled = false;
-        button.innerHTML = "✷<span class=\"novelty-word\">NOUVEAUTÉ</span> : ajouter les fiches pharma complètes";
-      }
-    }
-  }
-  function ensureNoveltyButton(){
-    ensureNoveltyStyle();
-    let button = byId("mtcPharmaImportNovelty");
-    if(!button){
-      button = document.createElement("button");
-      button.id = "mtcPharmaImportNovelty";
-      button.type = "button";
-      button.innerHTML = "✷<span class=\"novelty-word\">NOUVEAUTÉ</span> : ajouter les fiches pharma complètes";
-      button.addEventListener("click", event => {
-        event.preventDefault();
-        importOfficialPharmaFromRoot(button);
-      });
-      document.body.appendChild(button);
-    }
-    button.classList.remove("visible");   // fiches complètes intégrées au jeu (22-21-pharma-fiches-completes.js)
-  }
   function init(){
     wrapPointOpeners();
-    ensureNoveltyButton();
-    const obs = new MutationObserver(() => ensureNoveltyButton());
-    obs.observe(document.documentElement, {attributes:true, attributeFilter:["data-study-domain"]});
-    document.addEventListener("mtc-personal-data-imported", () => setTimeout(ensureNoveltyButton, 0));
-    window.addEventListener("storage", event => { if(event.key === IMPORTED_KEY) ensureNoveltyButton(); });
-    setInterval(ensureNoveltyButton, 1500);
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();
