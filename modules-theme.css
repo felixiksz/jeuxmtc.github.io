@@ -17,7 +17,7 @@
 body{ background:var(--page-bg); color:var(--text-color); }
 /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
 @view-transition{ navigation:auto; }
-::view-transition-group(root){ animation-duration:.14s; }
+::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
 
 /* barre du haut : boutons en texte, halo sous l'onglet actif, fine ligne lumineuse */
 header{ background:var(--page-bg); border-bottom:0; box-shadow:0 1px 0 var(--hair), 0 6px 12px -10px var(--shadow-color); }

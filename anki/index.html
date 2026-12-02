@@ -11,7 +11,7 @@
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
   /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
-  @view-transition{ navigation:auto; } ::view-transition-group(root){ animation-duration:.14s; }
+  @view-transition{ navigation:auto; } ::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
   /* Cartes Anki : les paquets Anki de la joueuse, révisés dans le jeu (cinq types de cartes : recto / verso, choix multiples
      en lettres, choix multiples « 10 options », texte à trous, paires). Les cartes restent sur l'appareil (IndexedDB). */
   :root{ --page-bg:#FCFCFA; --text-color:#271629; --shadow-color:#0000FF; --mtc-accent:#0000FF;
@@ -70,6 +70,7 @@
   .sum{ margin:6px 0 18px; } .sum b{ font-size:1.4rem; font-family:'Libre Baskerville', Georgia, serif; font-weight:400; }
   [hidden]{ display:none !important; }
 </style>
+<script src="../modules-theme.js?v=20261005-a"></script>
 </head>
 <body>
 <main>
@@ -78,7 +79,6 @@
 </main>
 <div id="bar" hidden><div class="in"></div></div>
 <input type="file" id="file" accept=".apkg,application/octet-stream" multiple>
-<script src="../modules-theme.js?v=20261005-a"></script>
 <script src="../celebrate.js?v=20261113-a"></script>
 <script src="../70-progress-sync.js?v=20261112-b"></script>
 <script src="../daily-streak-shared.js?v=20261006-a"></script>

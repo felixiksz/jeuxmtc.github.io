@@ -9,7 +9,7 @@
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
   /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
-  @view-transition{ navigation:auto; } ::view-transition-group(root){ animation-duration:.14s; }
+  @view-transition{ navigation:auto; } ::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
   /* « Correspondance » : le jeu du module Trajets (il remplace l'Itinéraire).
      Une ligne (un canal), ses points d'intersection en stations, un véhicule arrêté par des travaux :
      la personne qui voyage doit descendre à la bonne station et prendre la correspondance (elle marche jusqu'à l'autre transport). Les intersections sont celles du plan (trajets-jiaohui.js).
@@ -91,6 +91,7 @@
   .tools .l{ fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .tools a:hover{ color:var(--mtc-accent); }
   @media (prefers-reduced-motion:reduce){ .goal, .bump, .pop, .st.shake, .pers.walk .m{ animation:none; } .veh, .pers{ transition:none; } }
 </style>
+<script src="../modules-theme.js?v=20261005-a"></script>
 </head>
 <body>
 <main>
@@ -110,7 +111,6 @@
   <a href="../index.html#ouvrir-panier" target="_top" title="Panier" aria-label="Panier"><svg viewBox="0 0 24 24"><path class="l" d="M4 9H20L18.3 19.5H5.7Z"/><path class="l" d="M8.5 9L11 3.5M15.5 9L13 3.5"/></svg></a>
   <a href="../index.html#ouvrir-comparer" target="_top" title="Comparer A | B" aria-label="Comparer"><svg viewBox="0 0 24 24"><rect class="l" x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect class="l" x="13.5" y="4.5" width="7" height="15" rx="1.5"/></svg></a>
 </span></div></footer>
-<script src="../modules-theme.js?v=20261005-a"></script>
 <script src="trajets-jiaohui.js?v=20261113-a"></script>
 <script src="trajets-point-zones.js?v=20261113-a"></script>
 <script src="trajets-zones-labels.js?v=20261124-c"></script>

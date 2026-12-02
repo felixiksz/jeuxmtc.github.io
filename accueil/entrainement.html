@@ -9,7 +9,7 @@
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
   /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
-  @view-transition{ navigation:auto; } ::view-transition-group(root){ animation-duration:.14s; }
+  @view-transition{ navigation:auto; } ::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
   /* Mode coach : l'enchaînement de l'entraînement du jour (voir accueil/index.html).
      Un bandeau fin reste au-dessus du jeu : étape en cours, traits qui se remplissent avec les bonnes réponses
      (le compteur de l'objectif du jour, celebrate.js), et la suite proposée quand l'étape est faite. Le jeu n'est
@@ -53,6 +53,13 @@
   #bas.drag .in{ transition:none; } #bas .in{ transition:transform .2s ease-out, opacity .2s; }
   @media (pointer:coarse), (max-width:760px){ #bas{ display:block; } .band .go{ display:none; } }
   .done #bas{ display:none !important; }
+  /* « Étape suivante » appartient à l'entraînement, pas au jeu : une barre pleine à la couleur d'accent, bien à part des liens du jeu (« Nouveau cas »…) */
+  #bas{ background:var(--mtc-accent); border-top:0; }
+  #bas .go{ color:var(--page-bg); }
+  #bas .go:hover{ letter-spacing:.09em; }
+  .band .go{ color:var(--mtc-accent); }
+  .band .go{ border:1px solid var(--mtc-accent); border-radius:999px; padding:3px 11px; }
+  .band .go.ready{ background:var(--mtc-accent); color:var(--page-bg); }
   @media (prefers-reduced-motion:reduce){ .go.ready{ animation:none; } #bas .in{ transition:none; } }
   /* apprentissage du geste : toute la page glisse vers la gauche, un doigt trace le mouvement et le bord de l'étape suivante apparaît */
   @keyframes pgSlide{ 0%,12%{ transform:translateX(0); } 42%,62%{ transform:translateX(-58px); } 86%,100%{ transform:translateX(0); } }
@@ -68,6 +75,7 @@
   body.teach #touch{ display:block; animation:pgTouch 2.6s ease-in-out both; }
   @media (prefers-reduced-motion:reduce){ body.teach > .band, body.teach > #jeu, body.teach > #bas, body.teach #peek, body.teach #touch{ animation:none; } }
 </style>
+<script src="../modules-theme.js?v=20261005-a"></script>
 </head>
 <body>
 <div class="band"><div class="in">
@@ -86,7 +94,6 @@
   <a class="sc more" href="../index.html">Aller à la grille →</a>
   <a class="sc more" style="display:block; margin-top:12px" href="index.html?coach=1">Continuer avec le coach →</a>
 </div></div>
-<script src="../modules-theme.js?v=20261005-a"></script>
 <script src="coach-textes.js?v=20261115-a"></script>
 <script>
 (function(){

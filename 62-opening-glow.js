@@ -36,8 +36,13 @@
     document.head.appendChild(style);
   }
 
+  // une seule fois par ouverture du site (par onglet ou par application), pas à chaque changement de page
+  function alreadyPlayed(){
+    try{ if(sessionStorage.getItem("mtc_glow_played")) return true; sessionStorage.setItem("mtc_glow_played", "1"); }catch(error){}
+    return false;
+  }
   function play(){
-    if(reducedMotion() || document.getElementById(LAYER_ID) || !document.body) return;
+    if(reducedMotion() || document.getElementById(LAYER_ID) || !document.body || alreadyPlayed()) return;
     ensureStyle();
     const layer = document.createElement("div");
     layer.id = LAYER_ID;

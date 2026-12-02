@@ -170,7 +170,7 @@
         (admin || isPublic("correspondance")) && ["Correspondance", "Un métro arrêté par des travaux : trouver la station où il peut prendre la correspondance.", () => { window.location.href = "trajets/correspondance.html"; }, "b"],
         // jeux sur les syndromes de l'Assistant et les trajets : admin seulement tant que « quelcanal » et « signetrajet » ne sont pas ouverts dans beta-config.js
         !pharma && (admin || isPublic("quelcanal")) && ["Quel canal ?", "Des signes arrivent un par un : trouver le canal, puis son trajet.", () => { window.location.href = "trajets/quel-canal.html"; }, "b"],
-        !pharma && (admin || isPublic("signetrajet")) && ["Signe ou trajet ?", "Où passe un canal, et quels canaux passent par une zone.", () => { window.location.href = "trajets/signe-trajet.html"; }, "b"]
+        !pharma && (admin || isPublic("signetrajet")) && ["Qui passe par là ?", "Une zone et un type de trajet : trouver tous les canaux qui la traversent.", () => { window.location.href = "trajets/signe-trajet.html"; }, "b"]
       ],
       reviser: [
         ["Mémo", pharma ? "Toutes les substances, rangées par catégorie." : "Tous les points, rangés par catégorie.", () => call("openCheatsheetPanel")],
