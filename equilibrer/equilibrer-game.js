@@ -299,15 +299,17 @@ window.mtcEquilibrer = function(main){
     main.innerHTML = '<div class="balbar">' +
       aide("Choisis un canal : ses six connexions, selon les six systèmes des canaux unis de Dr Tán, se tracent sur l’horloge, un trait par système avec son numéro (le 6 est le canal avec lui-même). Ou choisis un système pour voir toutes ses paires d’un coup : le système 4, par exemple, relie les canaux opposés sur l’horloge. Clique sur un canal du cercle, ou sur un partenaire dans la liste, pour passer à ce canal.") +
       '<span class="balmodes">' + modeBtn("canal", "Un canal à la fois") + modeBtn("systeme", "Un système à la fois") + "</span>" +
-      '<span class="balmodes"><button type="button" class="balmode" id="halSvg" title="Une page A5 en noir et blanc : une ligne par canal, ses six connexions">Page à imprimer · SVG</button><button type="button" class="balmode" id="halPng" title="La même page en image PNG, 300 points par pouce">PNG</button></span>' +
+      (/[?&]imprimer=1/.test(location.search) ? '<span class="balmodes"><button type="button" class="balmode" id="halSvg" title="Une page A5 en noir et blanc : une ligne par canal, ses six connexions">Page à imprimer · SVG</button><button type="button" class="balmode" id="halPng" title="La même page en image PNG, 300 points par pouce">PNG</button></span>' : "") +
       (canal ? "" : '<span class="balsysgrp" title="Systèmes">' + NSYS.map(n => '<button type="button" class="balsysbtn' + (HZ.n === n ? " on" : "") + '" data-n="' + n + '" title="Système ' + n + " : " + esc(TAN_SYSTEMS[n].name) + '">' + n + "</button>").join("") + "</span>") +
       '</div><div class="ballay"><svg class="balclock" viewBox="-40 -50 420 420" role="img" aria-label="Horloge chinoise des douze canaux">' + g + "</svg><div>" + side + "</div></div>";
     main.querySelectorAll(".balnode").forEach(n => n.addEventListener("click", () => { if(n.classList.contains("off")) return; HZ.c = n.dataset.c; HZ.mode = "canal"; renderHorloge(); }));
     main.querySelectorAll(".balgo").forEach(b => b.addEventListener("click", () => { HZ.c = b.dataset.c; HZ.mode = "canal"; renderHorloge(); }));
     main.querySelectorAll(".balmode[data-mode]").forEach(b => b.addEventListener("click", () => { HZ.mode = b.dataset.mode; renderHorloge(); }));
     main.querySelectorAll(".balsysbtn").forEach(b => b.addEventListener("click", () => { HZ.n = +b.dataset.n; renderHorloge(); }));
-    document.getElementById("halSvg").addEventListener("click", () => saveFile(new Blob([pageImprimable()], {type:"image/svg+xml"}), "connexions-des-canaux.svg"));
-    document.getElementById("halPng").addEventListener("click", () => { savePng().catch(() => {}); });
+    // les boutons d'impression ne se montrent que depuis l'entrée du menu (?imprimer=1), pas pendant le jeu ni l'entraînement
+    const hs = document.getElementById("halSvg"), hp = document.getElementById("halPng");
+    if(hs) hs.addEventListener("click", () => saveFile(new Blob([pageImprimable()], {type:"image/svg+xml"}), "connexions-des-canaux.svg"));
+    if(hp) hp.addEventListener("click", () => { savePng().catch(() => {}); });
   }
   return {start:newCase, render, horloge:{start(){}, render:renderHorloge}};
 };

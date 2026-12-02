@@ -141,14 +141,14 @@
   .xhint{ margin:4px 0 0; }
 </style>
 <link href="../equilibrer/equilibrer.css?v=20261122-a" rel="stylesheet">
-<link href="../modules-theme.css?v=20261204-b" rel="stylesheet">
+<link href="../modules-theme.css?v=20261204-c" rel="stylesheet">
 <script src="../modules-theme.js?v=20261005-a"></script>
 <script src="../celebrate.js?v=20261112-f"></script>
 <script src="../70-progress-sync.js?v=20261112-b"></script>
 <script src="../daily-streak-shared.js?v=20261006-a"></script>
 <script src="circuits-data.js?v=20261115-a"></script>
 <script src="circuits-assistant-sync.js?v=20261112-c"></script>
-<script src="../equilibrer/equilibrer-game.js?v=20261122-c"></script>
+<script src="../equilibrer/equilibrer-game.js?v=20261204-a"></script>
 <script src="../beta-config.js?v=20261119-a"></script>
 <script src="../beta-gate.js?v=20261114-a"></script>
 <script src="../beta-tour.js?v=20261005-b"></script>
@@ -1267,6 +1267,8 @@
   }
   // indications et actions reçues d'Assistant-MTC (circuits-assistant-sync.js) : le jeu ouvert se réaffiche
   document.addEventListener("mtc-circuits-updated", () => { const d = MODES.find(x => x[0] === mode); if(d) d[3](); });
+  // l'entraînement du coach change seulement le #mode de la page déjà ouverte : le jeu doit suivre
+  window.addEventListener("hashchange", () => { const m = MODES.find(x => "#" + x[0] === location.hash); if(m && m[0] !== mode) show(m[0]); });
   show(mode);
   drawMastery();
 })();

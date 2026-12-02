@@ -1,5 +1,5 @@
 /* Service worker — Connections MTC offline cache */
-const MTC_OFFLINE_VERSION = "v2.4-20261120-u";
+const MTC_OFFLINE_VERSION = "v2.4-20261120-v";
 const MTC_CACHE_NAME = "connections-mtc-" + MTC_OFFLINE_VERSION;
 const CORE_ASSETS = [
   "./",
@@ -83,6 +83,7 @@ const CORE_ASSETS = [
   "60-pharma-cards.js",
   "61-cards-bw-image.js",
   "62-opening-glow.js",
+  "ombres.js",
   "63-settings-popover.js",
   "64-admin-trajets.js",
   "65-special-point-labels.js",

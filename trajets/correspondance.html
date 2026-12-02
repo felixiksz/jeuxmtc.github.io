@@ -8,8 +8,6 @@
 <title>Correspondance</title>
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
-  /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
-  @view-transition{ navigation:auto; } ::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
   /* « Correspondance » : le jeu du module Trajets (il remplace l'Itinéraire).
      Une ligne (un canal), ses points d'intersection en stations, un véhicule arrêté par des travaux :
      la personne qui voyage doit descendre à la bonne station et prendre la correspondance (elle marche jusqu'à l'autre transport). Les intersections sont celles du plan (trajets-jiaohui.js).

@@ -177,6 +177,8 @@
         ["Recherche", pharma ? "Substances par nom, nature, saveur, tropisme." : "Points, points d’intersection, huit merveilleux vaisseaux.", () => call("toggleAdvancedSearchPanel")],
         ["Comparer A | B", "Plusieurs " + what + " côte à côte.", () => call("toggleComparisonPanel")],
         byId("pharmaCardsButton") && ["Cartes mémo", "Cartes de révision à imprimer, recto verso.", () => clickId("pharmaCardsButton")],
+        // la page des six connexions de chaque canal (jeu Équilibrer, horloge) : boutons SVG et PNG montrés seulement par ce lien
+        !pharma && (admin || isPublic("circuits")) && ["Page à imprimer", "Les six connexions de chaque canal, en une page A5 noir et blanc : SVG ou PNG.", () => { window.location.href = "circuits/index.html?imprimer=1" + (isAdmin() ? "&admin=1" : "") + "#horloge"; }, "b"],
         // paquets Anki importés dans le jeu (module anki/) : admin seulement tant que « anki » n'est pas ouvert dans beta-config.js
         (admin || isPublic("anki")) && ["Cartes Anki", "Tes paquets Anki, importés et révisés dans le jeu.", () => { window.location.href = "anki/index.html"; }, "b"],
         !pharma && (admin || isPublic("trajets")) && ["Trajets", "Le trajet de chaque canal, en texte et en plan.", () => module("trajets"), "b"],
@@ -540,6 +542,9 @@
     const panel = byId("advancedSearchPanel");
     if(!panel || panel.dataset.mtcFocusWatch) return;
     panel.dataset.mtcFocusWatch = "1";
+    // pas de curseur automatique sur écran tactile : sur iPhone, un focus donné par le programme (sans toucher) laisse le champ actif sans clavier,
+    // et les touchers suivants n'ouvrent plus le clavier. Le curseur automatique reste pour la souris.
+    try{ if(!(window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches)) return; }catch(e){ return; }
     let wasOpen = panel.classList.contains("open"), until = 0;
     // le contenu du panneau est (re)dessiné juste après l'ouverture : on remet le curseur tant que la personne n'a rien touché
     const focusInput = () => {

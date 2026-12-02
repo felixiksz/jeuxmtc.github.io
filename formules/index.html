@@ -92,7 +92,7 @@
   .decide .choices{ grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
   .reveal{ margin-top:12px; font-size:.9rem; }
 </style>
-<link href="../modules-theme.css?v=20261204-b" rel="stylesheet">
+<link href="../modules-theme.css?v=20261204-c" rel="stylesheet">
 <script src="../modules-theme.js?v=20261005-a"></script>
 <script src="../celebrate.js?v=20261112-f"></script>
 <script src="../70-progress-sync.js?v=20261112-b"></script>
@@ -869,6 +869,8 @@
   document.getElementById("tabBrowse").addEventListener("click", () => setView("browse"));
   document.getElementById("tabGame").addEventListener("click", () => setView("game"));
   document.getElementById("tabCase").addEventListener("click", () => setView("case"));
+  // l'entraînement du coach change seulement le # de la page déjà ouverte : la vue doit suivre
+  window.addEventListener("hashchange", () => { const x = decodeURIComponent(location.hash.slice(1)); if(x === "jeu") setView("game"); else if(x === "cas") setView("case"); });
   const h = decodeURIComponent(location.hash.slice(1));
   if(h === "jeu") setView("game");
   else if(h === "cas") setView("case");

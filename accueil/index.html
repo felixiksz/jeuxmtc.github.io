@@ -8,8 +8,6 @@
 <title>Entraînement du jour</title>
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
-  /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
-  @view-transition{ navigation:auto; } ::view-transition-old(root), ::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
   /* Mode coach : la page d'ouverture du site, pour tout le monde.
      La page sur laquelle le site s'ouvre tant que l'entraînement du jour n'est pas terminé (redirection au début de index.html) :
      le programme du jour, rien d'autre. Le menu reste celui de la grille.
@@ -395,5 +393,7 @@
   window.addEventListener("pageshow", e => { if(e.persisted){ const t = read(KEY); if(t && t.d === today){ T = t; if(!Q) drawTraining(); } } });
 })();
 </script>
+<script src="../ombres.js?v=20261205-a"></script>
+<script src="../62-opening-glow.js?v=20261204-a"></script>
 </body>
 </html>
