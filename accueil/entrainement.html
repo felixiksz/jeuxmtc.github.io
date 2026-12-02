@@ -158,7 +158,7 @@
   const CACHE = "#mtcMenuButton, #mtcCoachSwitch, .topbar-main-buttons, .mtc-domain-switch:not(#mtcAutoManual), #practiceDifficultySliderWrap, #mtcDueReviewButton, .mtc-goalbar, #mtcStreakCorner, " +
     '#mtcBottomIcons [data-for="__collection"], #supportCoffeeButton, #mtcSupportLabel, #suggestionMailButton, ' +
     // pages de module (Correspondance, Formules, Réseaux) : retour à l'accueil, record, corrections et aide
-    "a.home, #back, #rec, #corrBtn, #tourBtn";
+    "a.home, #back, #rec, #corrBtn, #tourBtn, #halPrint";
   function alleger(){
     try{ const d = frame.contentDocument; if(!d || !d.head || d.getElementById("mtcEntrainementCss")) return;
       const st = d.createElement("style"); st.id = "mtcEntrainementCss"; st.textContent = CACHE + "{ display:none !important; }"; d.head.appendChild(st); }catch(e){}

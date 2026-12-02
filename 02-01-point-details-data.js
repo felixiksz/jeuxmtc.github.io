@@ -5824,7 +5824,7 @@ const POINT_DETAILS = {
   },
   "DC": {
     "point": "DC",
-    "canal": "V",
+    "canal": "V / RM / DM",
     "pinyin": "Dìng chuǎn",
     "hanzi": "定喘",
     "nom_francais": "apaise la dyspnée",
@@ -5947,7 +5947,7 @@ const POINT_DETAILS = {
   },
   "EB": {
     "point": "EB",
-    "canal": "EC",
+    "canal": "EC / P",
     "pinyin": "Èr bái",
     "hanzi": "二白",
     "nom_francais": "deux blancs",
@@ -5989,7 +5989,7 @@ const POINT_DETAILS = {
   },
   "HT": {
     "point": "HT",
-    "canal": "V / DM",
+    "canal": "V / DM / RM",
     "pinyin": "Huá Tuó jiā jí xué",
     "hanzi": "华佗夹脊穴",
     "nom_francais": "points de part et d’autre de la colonne vertébrale [attribués à] Huá Tuó",
@@ -6218,7 +6218,7 @@ const POINT_DETAILS = {
   },
   "ShiX": {
     "point": "ShiX",
-    "canal": "EC / GI / C / IG / TF",
+    "canal": "EC / GI / C / IG / TF / P",
     "pinyin": "Shí xuān",
     "hanzi": "十宣",
     "nom_francais": "dix dispersions",
@@ -6233,7 +6233,7 @@ const POINT_DETAILS = {
   },
   "SJJ": {
     "point": "SJJ",
-    "canal": "E",
+    "canal": "E / RM / DM",
     "pinyin": "Sān jiǎo jiǔ",
     "hanzi": "三角灸",
     "nom_francais": "Triangle de la moxibustion",

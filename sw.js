@@ -1,5 +1,5 @@
 /* Service worker — Connections MTC offline cache */
-const MTC_OFFLINE_VERSION = "v2.4-20261120-w";
+const MTC_OFFLINE_VERSION = "v2.4-20261120-x";
 const MTC_CACHE_NAME = "connections-mtc-" + MTC_OFFLINE_VERSION;
 const CORE_ASSETS = [
   "./",
@@ -54,6 +54,7 @@ const CORE_ASSETS = [
   "39-mobile-game-audio-fix.js",
   "point-caption.js",
   "search-modes.js",
+  "search-volet.js",
   "audio-fr/liste.js",
   "40-comparison-loading-history.css",
   "40-comparison-loading-history.js",
