@@ -542,14 +542,49 @@
     const panel = byId("advancedSearchPanel");
     if(!panel || panel.dataset.mtcFocusWatch) return;
     panel.dataset.mtcFocusWatch = "1";
-    // pas de curseur automatique sur écran tactile : sur iPhone, un focus donné par le programme (sans toucher) laisse le champ actif sans clavier,
-    // et les touchers suivants n'ouvrent plus le clavier. Le curseur automatique reste pour la souris.
-    try{ if(!(window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches)) return; }catch(e){ return; }
+    // iPhone / iPad : un focus donné par le programme APRÈS le toucher (minuteur) laisse le champ « actif » sans clavier, et les touchers suivants
+    // n'ouvrent plus rien. Là, pas de minuteur : le curseur passe par un champ invisible activé pendant le toucher (voir plus bas) ; ailleurs, comme avant.
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const field = () => [...panel.querySelectorAll('input[type="search"], input[type="text"], input:not([type])')].find(i => i.offsetParent !== null);
+    // iOS ouvre le clavier seulement pour un champ activé pendant le toucher. Or le champ de la recherche est dessiné (et redessiné) un peu après
+    // l'ouverture : on active tout de suite, pendant le toucher, un champ invisible (le clavier s'ouvre), puis on passe au vrai champ dès qu'il existe.
+    let gesture = 0;
+    ["pointerup", "touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, () => { gesture = Date.now(); }, true));
+    function focusThroughProxy(){
+      const proxy = document.createElement("input");
+      proxy.type = "text"; proxy.setAttribute("aria-hidden", "true"); proxy.tabIndex = -1;
+      proxy.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;pointer-events:none;";
+      document.body.appendChild(proxy);
+      try{ proxy.focus({preventScroll:true}); }catch(e){}
+      let n = 0;
+      const iv = setInterval(() => {
+        const i = panel.classList.contains("open") ? field() : null;
+        if(i || ++n > 40){
+          clearInterval(iv);
+          if(i) try{ i.focus({preventScroll:true}); }catch(e){}
+          setTimeout(() => proxy.remove(), 50);
+        }
+      }, 50);
+    }
+    window.__mtcSearchProxyFocus = focusThroughProxy;
+    if(ios) ["toggleAdvancedSearchPanel", "openAdvancedSearchPanel"].forEach(name => {
+      const original = window[name];
+      if(typeof original !== "function" || original.__mtcFocusWrapped) return;
+      const wrapped = function(){
+        const wasOpen = panel.classList.contains("open"), fromTap = Date.now() - gesture < 700;
+        const r = original.apply(this, arguments);
+        try{ if(fromTap && !wasOpen) focusThroughProxy(); }catch(e){}
+        return r;
+      };
+      wrapped.__mtcFocusWrapped = true;
+      window[name] = wrapped;
+    });
+    if(ios) return;
     let wasOpen = panel.classList.contains("open"), until = 0;
     // le contenu du panneau est (re)dessiné juste après l'ouverture : on remet le curseur tant que la personne n'a rien touché
     const focusInput = () => {
       if(!panel.classList.contains("open") || Date.now() > until || panel.contains(document.activeElement)) return;
-      const input = [...panel.querySelectorAll('input[type="search"], input[type="text"], input:not([type])')].find(i => i.offsetParent !== null);
+      const input = field();
       if(input){ try{ input.focus({preventScroll:true}); }catch(e){} }
     };
     new MutationObserver(() => {
