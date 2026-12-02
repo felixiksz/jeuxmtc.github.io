@@ -8,6 +8,8 @@
 <title>Plan des intersections</title>
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
+  /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
+  @view-transition{ navigation:auto; } ::view-transition-group(root){ animation-duration:.14s; }
   /* Plan des intersections, version pensée pour le téléphone (l'ancien plan en colonnes reste dans index.html#reseau).
      Un canal à la fois (ou un merveilleux vaisseau), dessiné de la tête aux pieds : ses points d'intersection, et à
      chacun les canaux qui s'y croisent. Cliquer sur l'un d'eux fait passer à ce canal, au même point.

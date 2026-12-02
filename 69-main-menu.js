@@ -734,15 +734,18 @@
     const obs = new MutationObserver(check);
     obs.observe(document.body, {attributes:true, attributeFilter:["class"], subtree:true, childList:true});
   }
+  // la page reste masquée (fond du thème) tant que l'outil demandé n'est pas ouvert : pas de grille qui apparaît avant lui
+  const reveal = () => document.documentElement.classList.remove("mtc-opening");
   function openFromHash(){
     const m = /^#ouvrir-([a-z]+)$/.exec(location.hash);
-    if(!m) return;
+    if(!m){ reveal(); return; }
+    setTimeout(reveal, 4000);
     let fromCoach = false;
     try{ fromCoach = sessionStorage.getItem("mtc_from_coach") === "1"; sessionStorage.removeItem("mtc_from_coach"); }catch(error){}
     const action = {memo:() => call("openCheatsheetPanel"), recherche:() => call("toggleAdvancedSearchPanel"), comparer:() => call("toggleComparisonPanel"), cartes:() => clickId("pharmaCardsButton"),
       stats:() => call("toggleStatsPanel"), panier:() => call("toggleReviewBasketPanel"), collection:() => call("mtcOpenCollection"), quiz:() => { if(window.MTCQuizTest) window.MTCQuizTest.open(); }, menu:() => { fromTraining = true; open(); }, revoir:() => { if(window.MTCQuizTest) window.MTCQuizTest.startDueReviewQuiz(); }}[m[1]];
     try{ history.replaceState(null, "", location.pathname + location.search); }catch(error){}
-    if(action) setTimeout(action, m[1] === "menu" ? 0 : 700);
+    if(action) setTimeout(() => { try{ action(); }catch(error){} setTimeout(reveal, 60); }, m[1] === "menu" ? 0 : 200); else reveal();
     if(action && fromCoach && ["memo", "recherche", "comparer", "stats", "panier", "collection"].includes(m[1])) setTimeout(returnToCoachWhenClosed, 1500);
   }
   if(document.readyState === "complete") openFromHash(); else window.addEventListener("load", openFromHash);

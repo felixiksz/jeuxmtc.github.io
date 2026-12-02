@@ -15,6 +15,17 @@ try{
   }
 }catch(e){}
 </script>
+<script>
+/* première image : le fond du thème choisi (pas de flash clair) ; la page reste masquée tant qu'un outil demandé par un lien (#ouvrir-…) n'est pas ouvert */
+try{ var s = localStorage, dk = s.getItem("mtc_darkroom") === "1", r = document.documentElement;
+  r.style.setProperty("--page-bg", dk ? "#000000" : (s.getItem("mtc_pageBg") || "#FCFCFA"));
+  r.style.setProperty("--text-color", dk ? "#ff3b1f" : (s.getItem("mtc_text") || "#271629"));
+  r.style.setProperty("--shadow-color", dk ? "#ff3b1f" : (s.getItem("mtc_shadow") || "#0000FF"));
+  r.style.background = "var(--page-bg)";
+  if(/^#ouvrir-[a-z]+$/.test(location.hash)) r.classList.add("mtc-opening");
+}catch(e){}
+</script>
+<style>html.mtc-opening body, body.mtc-menu-loading{ visibility:hidden; } @view-transition{ navigation:auto; } ::view-transition-group(root){ animation-duration:.14s; }</style>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Jeu gratuit pour réviser l’acupuncture et la pharmacopée chinoise (MTC) : grilles de catégories à retrouver, quiz à répétition espacée, mémo, fiches détaillées, recherche et comparaison des points et des substances, statistiques, cartes de révision à imprimer, prononciation audio et révision hors connexion." name="description"/>
 <meta content="acupuncture, pharmacopée chinoise, substances médicinales chinoises, herbes chinoises, médecine chinoise, MTC, médecine traditionnelle chinoise, canaux, méridiens, points d'acupuncture, révision acupuncture, révision pharmacopée, jeu MTC, quiz MTC, Connections MTC, points shu antiques, points de transport, points yuan source, points luo liaison, points xi crevasse, points mu, points shu du dos, merveilleux vaisseaux, huit canaux extraordinaires, qi jing ba mai, zang fu, étudiant acupuncture, école acupuncture, apprentissage MTC" name="keywords"/>
@@ -414,7 +425,7 @@ try{
 <script src="beta-gate.js?v=20261114-a"></script>
 <script src="68-contributor-notes.js?v=20261113-a"></script>
 <script src="soutiens.js?v=20261007-a"></script>
-<script src="69-main-menu.js?v=20261203-b"></script>
+<script src="69-main-menu.js?v=20261204-a"></script>
 <script src="search-modes.js?v=20261125-c"></script>
 </body>
 </html>

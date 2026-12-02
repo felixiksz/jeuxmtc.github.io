@@ -8,6 +8,8 @@
 <title>Entraînement du jour</title>
 <link href="../fonts/fonts.css?v=20261006-a" rel="stylesheet">
 <style>
+  /* passage d'une page à l'autre : l'ancienne reste affichée jusqu'à ce que la nouvelle soit prête */
+  @view-transition{ navigation:auto; } ::view-transition-group(root){ animation-duration:.14s; }
   /* Mode coach : l'enchaînement de l'entraînement du jour (voir accueil/index.html).
      Un bandeau fin reste au-dessus du jeu : étape en cours, traits qui se remplissent avec les bonnes réponses
      (le compteur de l'objectif du jour, celebrate.js), et la suite proposée quand l'étape est faite. Le jeu n'est
