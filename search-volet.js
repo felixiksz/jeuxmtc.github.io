@@ -42,6 +42,8 @@
     ".mtc-vbtn{ position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; padding:0 !important; margin:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--text-color); cursor:pointer; }",
     ".mtc-vbtn svg{ width:20px; height:20px; }",
     ".mtc-vbtn.on{ color:var(--shadow-color, var(--text-color)); }",
+    // ordinateur : champ plus court, l'icône des réglages juste à côté (au bout d'une barre pleine largeur, elle passait inaperçue)
+    "@media (min-width:761px){ .mtc-kwrow{ max-width:520px; } .mtc-vbtn svg{ width:23px; height:23px; } }",
     ".mtc-vbadge{ position:absolute; top:1px; right:0; min-width:15px; height:15px; padding:0 4px; border-radius:999px; background:var(--text-color); color:var(--page-bg); font:800 .62rem/15px 'Archivo', sans-serif; text-align:center; }",
     ".mtc-vbadge:empty{ display:none; }",
     ".mtc-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }",
