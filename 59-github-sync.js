@@ -488,18 +488,28 @@
     return `mtc_github_sync_baseline_${field}_${point}`;
   }
 
+  // Comparaison des textes sans ce qui ne change rien au contenu : espaces et retours à la ligne, marque « [Jeu] », casse, apostrophes.
+  const SEPARATEUR = /^\s*—\s*autre contribution\s*—\s*$/;
+  const fond = s => String(s).replace(/\[Jeu\]/g, "").replace(/[’‘]/g, "'").replace(/\s+/g, "").toLowerCase();
+  const lignes = s => String(s).split(/\r?\n/).filter(l => fond(l) && !SEPARATEUR.test(l));
+  // les lignes de « texte » qui ne figurent pas déjà dans « dans » (une ligne longue compte même si elle y est coupée autrement)
+  function absentes(texte, dans){
+    const tout = lignes(dans).map(fond), colle = tout.join("");
+    return lignes(texte).filter(l => { const f = fond(l); return !(tout.includes(f) || (f.length >= 40 && colle.includes(f))); });
+  }
+
   function resolveFieldValue(entry, field, point, newValue){
     const remote = entry[field];
     const remoteText = remote == null ? "" : String(remote);
     const baseline = storageGet(baselineKey(field, point));
-    if(!remoteText || remoteText === baseline || remoteText === newValue){
+    if(!remoteText || remoteText === baseline || remoteText === newValue || fond(remoteText) === fond(newValue)){
       return newValue;
     }
-    // Divergence détectée : le contenu distant n'est ni vide, ni ce qu'on a
-    // nous-même écrit en dernier, ni déjà identique à notre nouvelle valeur —
-    // quelqu'un d'autre a modifié ce champ entretemps. On concatène pour ne
-    // rien perdre, plutôt que d'écraser sa contribution.
-    return remoteText + "\n\n— autre contribution —\n\n" + newValue;
+    // Le contenu distant a changé depuis notre dernier envoi. On ne perd rien et on ne répète rien :
+    const nouvelles = absentes(newValue, remoteText);
+    if(!nouvelles.length) return remoteText;                       // tout ce qu'on envoie y est déjà
+    if(!absentes(remoteText, newValue).length) return newValue;    // notre texte contient tout le distant
+    return remoteText + "\n\n— autre contribution —\n\n" + nouvelles.join("\n");   // seules les lignes qui manquent vraiment
   }
 
   function rememberBaseline(field, point, finalValue){
