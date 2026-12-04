@@ -69,6 +69,8 @@
     ".mtc-vbtn.on{ color:var(--shadow-color, var(--text-color)); }",
     // ordinateur : champ plus court, l'icône des réglages juste à côté (au bout d'une barre pleine largeur, elle passait inaperçue)
     "@media (min-width:761px){ .mtc-kwrow{ max-width:520px; } .mtc-vbtn svg{ width:23px; height:23px; } }",
+    // grand écran : les résultats détaillés et le volet ne s'étirent pas sur toute la largeur (le « + » et le « A|B » d'une ligne restaient tout à droite)
+    "@media (min-width:900px){ html body #advancedSearchPanel #advancedSearchResults li.search-result-rich{ max-width:920px !important; } .search-controls > .mtc-volet{ max-width:920px; } }",
     ".mtc-vbadge{ position:absolute; top:1px; right:0; min-width:15px; height:15px; padding:0 4px; border-radius:999px; background:var(--text-color); color:var(--page-bg); font:800 .62rem/15px 'Archivo', sans-serif; text-align:center; }",
     ".mtc-vbadge:empty{ display:none; }",
     ".mtc-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }",

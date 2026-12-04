@@ -54,7 +54,10 @@
   ol.plaintes{ margin:0 0 10px; padding-left:20px; font-family:"Libre Baskerville", Georgia, serif; }
   ol.plaintes li{ padding:2px 0; }
   .edges{ list-style:none; margin:4px 0 8px; padding:0; }
-  .edges li{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:5px 0; border-bottom:1px solid var(--hair, #ddd); }
+  .edges li{ display:grid; grid-template-columns:minmax(64px, 5.4em) repeat(5, minmax(0, 54px)) 18px; column-gap:4px; align-items:center; justify-items:center; padding:5px 0; border-bottom:1px solid var(--hair, #ddd); }
+  .edges li .epair{ justify-self:start; white-space:nowrap; }
+  /* au-dessus des chiffres : le nom de chaque système */
+  .edges li.ehead{ border-bottom:0; padding:0 0 2px; align-items:end; font-size:.66rem; font-weight:700; line-height:1.15; text-align:center; color:var(--muted, inherit); }
   .sysb{ font:inherit; font-weight:800; width:28px; height:28px; border-radius:50%; border:1.5px solid var(--text-color); background:transparent; color:var(--text-color); cursor:pointer; padding:0; }
   .sysb.on{ background:var(--text-color); color:var(--page-bg); }
   .sysb.good{ background:#1a8a3a; border-color:#1a8a3a; color:#fff; opacity:1; cursor:default; }
@@ -189,6 +192,7 @@
     4:[["P", "V"], ["GI", "Rn"], ["E", "EC"], ["Rt", "TF"], ["C", "VB"], ["IG", "F"]],
     5:[["P", "F"], ["GI", "E"], ["Rt", "C"], ["IG", "V"], ["Rn", "EC"], ["TF", "VB"]]
   };
+  const SYSCOURT = {1:"même nom", 2:"six couches", 3:"surface / interne", 4:"horloge opposée", 5:"voisins sur l’horloge"};
   const SYSNAME = {1:"grands canaux de même nom (tóng míng)", 2:"six couches (zàng fǔ bié tōng)", 3:"biǎo / lǐ (surface / interne)", 4:"horloge opposée (zǐ wǔ)", 5:"canaux voisins sur l’horloge (liú zhù)"};
   const ORD = ["P", "GI", "E", "Rt", "C", "IG", "V", "Rn", "EC", "TF", "VB", "F"];
   const NAMES = {P:"Shǒu tài yīn — poumon", GI:"Shǒu yáng míng — gros intestin", E:"Zú yáng míng — estomac", Rt:"Zú tài yīn — rate",
@@ -443,13 +447,14 @@
         '<div class="act"><button type="button" class="tool" id="fVal">Valider</button><button type="button" class="tool" id="fClr">Effacer</button><button type="button" class="tool" id="fNext">Autre circuit</button></div>';
     } else {
       right = '<p class="lbltop">Le circuit est fermé</p><p class="q">Par quel système chaque lien passe-t-il ?</p><ul class="edges">' +
+        '<li class="ehead" aria-hidden="true"><span></span>' + [1, 2, 3, 4, 5].map(n => '<span title="' + esc(SYSNAME[n]) + '">' + SYSCOURT[n] + "</span>").join("") + "<span></span></li>" +
         edges.map(([i, j]) => {
           // chaque bon système s'allume en vert dès qu'il est trouvé, un mauvais en rouge ; ✓ quand le lien est complet
           const k = i + "-" + j, found = F.sys[k] || [], bad = (F.wrong && F.wrong[k]) || [], ans = links(F.cells[i], F.cells[j]), complete = sameSet(found, ans);
-          return "<li>" + chip(F.cells[i]) + " — " + chip(F.cells[j]) + " " + [1, 2, 3, 4, 5].map(n => {
+          return '<li><span class="epair">' + chip(F.cells[i]) + " — " + chip(F.cells[j]) + "</span>" + [1, 2, 3, 4, 5].map(n => {
             const st = found.includes(n) ? " good" : bad.includes(n) ? " bad" : "";
             return '<button type="button" class="sysb' + st + '" data-k="' + k + '" data-n="' + n + '" title="' + esc(SYSNAME[n]) + '"' + (F.sysRes || complete || st ? " disabled" : "") + ">" + n + "</button>";
-          }).join("") + (complete ? ' <span class="ok">✓</span>' : "") + "</li>";
+          }).join("") + '<span class="ok">' + (complete ? "✓" : "") + "</span></li>";
         }).join("") + "</ul>" +
         '<p class="sm">Un lien peut passer par deux systèmes : clique sur les deux.</p>' +
         '<div class="act">' + (F.sysRes ? "" : '<button type="button" class="tool" id="fSys">Valider</button>') + '<button type="button" class="tool" id="fNext">' + (viewingPast("fermer") ? "Revenir au circuit en cours" : "Circuit suivant") + "</button></div>" +
