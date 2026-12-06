@@ -3706,7 +3706,7 @@ window.mtcSupportAmounts = SUPPORT_AMOUNTS;
 window.mtcSupportAmountUrl = supportAmountUrl;
 
 const SUPPORT_COFFEE_REMINDER_TITLE =
-  "Me soutenir";
+  "Soutenir la développeuse";
 
 const SUPPORT_COFFEE_REMINDER_TEXT =
   "J'ai conçu ce jeu dans un esprit d’entraide. Seule la construction de la base de données m'a pris plusieurs mois... Toute contribution est bienvenue ❤️‍🔥 et me permettra de nourrir mon sang pendant le développement d'autres outils similaires.";
