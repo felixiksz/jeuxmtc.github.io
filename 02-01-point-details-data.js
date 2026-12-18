@@ -6184,7 +6184,7 @@ const POINT_DETAILS = {
     "pinyin": "Shǒu dà zhǐ jiǎ hòu",
     "hanzi": "手大指甲后",
     "nom_francais": "derrière l’ongle du pouce",
-    "localisation": "Le point se situe le bord ulnaire du pouce, à l’extrémité externe\ndu pli de l’articulation interphalangienne",
+    "localisation": "Le point se situe le bord ulnaire du pouce, à l’extrémité interne\ndu pli de l’articulation interphalangienne",
     "methode_travail": "Puncture perpendiculaire sur 0,1\nà 0,2 cùn de profondeur.\nMoxibustion : 3 à 5 cônes de moxa ou 5 à 10 minutes de moxibustion au bâtonnet de moxa.",
     "indications": "Maladies gastro-intestinales\ninfantiles.\nConjonctivite, Taie blanche, Cécité nocturne, héméralopie.",
     "_source_sheet": "EXTRA",
