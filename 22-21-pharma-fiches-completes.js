@@ -103,3 +103,48 @@ window.MTC_PHARMA_FICHES = {"hanzi":{"AS1":"艾叶","PE1":"巴豆","AH1":"白豆
     localStorage.setItem(FLAG, "1");
   }catch(e){}
 })();
+// Esprit d'une substance répété plusieurs fois dans la copie gardée sur l'appareil (et dans les corrections en attente) :
+// chaque ligne n'est gardée qu'à sa première place. L'ancien texte est mis de côté (mtc_esprit_repetitions_sauvegarde).
+(function(){
+  const FLAG = "mtc_pharma_esprit_repetitions_20261229";
+  try{ if(localStorage.getItem(FLAG)) return; }catch(e){ return; }
+  const flat = s => String(s).toLowerCase().replace(/[\s\u00a0]+/g, " ").replace(/[ .,;:!]+$/, "").trim();
+  const sansRepetitions = value => {
+    const seen = new Set();
+    const lignes = String(value).replace(/\r/g, "").split("\n").filter(l => {
+      const f = flat(l);
+      if(f.length < 5) return true;
+      if(seen.has(f)) return false;
+      seen.add(f); return true;
+    });
+    return lignes.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  };
+  try{
+    const sauvegarde = {};
+    const cles = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.startsWith("mtc_pharma_herb_esprit_")) cles.push(k);
+    }
+    cles.forEach(k => {
+      const v = localStorage.getItem(k);
+      if(v == null) return;
+      const t = sansRepetitions(v);
+      if(t !== v.replace(/\r/g, "").trim()){ sauvegarde[k] = v; localStorage.setItem(k, t); }
+    });
+    const KEY = "mtc_fiche_corrections_local_v1";
+    const brut = localStorage.getItem(KEY);
+    if(brut){
+      const data = JSON.parse(brut);
+      let change = false;
+      Object.entries((data && data.pharma) || {}).forEach(([id, champs]) => {
+        if(!champs || typeof champs.esprit !== "string") return;
+        const t = sansRepetitions(champs.esprit);
+        if(t !== champs.esprit.replace(/\r/g, "").trim()){ sauvegarde["correction_" + id] = champs.esprit; champs.esprit = t; change = true; }
+      });
+      if(change) localStorage.setItem(KEY, JSON.stringify(data));
+    }
+    if(Object.keys(sauvegarde).length) localStorage.setItem("mtc_esprit_repetitions_sauvegarde", JSON.stringify(sauvegarde));
+    localStorage.setItem(FLAG, "1");
+  }catch(e){}
+})();

@@ -1,5 +1,5 @@
 /* Service worker — Connections MTC offline cache */
-const MTC_OFFLINE_VERSION = "v2.4-20261229-c";
+const MTC_OFFLINE_VERSION = "v2.4-20261229-d";
 const MTC_CACHE_NAME = "connections-mtc-" + MTC_OFFLINE_VERSION;
 const CORE_ASSETS = [
   "./",
@@ -76,6 +76,7 @@ const CORE_ASSETS = [
   "48-offline-pwa.js",
   "57-daily-reminder.css",
   "57-daily-reminder.js",
+  "app-notifications.js",
   "58-mobile-topbar-menu.css",
   "58-mobile-topbar-menu.js",
   "59-github-sync.css",

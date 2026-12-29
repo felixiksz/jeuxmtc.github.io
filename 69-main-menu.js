@@ -85,6 +85,7 @@
   const call = (name, ...args) => { if(typeof window[name] === "function") return window[name](...args); };
   const clickId = id => { const el = byId(id); if(el) el.click(); };
   const module = (dir, hash) => { window.location.href = dir + "/index.html" + (isAdmin() ? "?admin=1" : "") + (hash ? "#" + hash : ""); };
+  window.mtcOpenModule = module;
   let tab = "jouer";
   try{ tab = localStorage.getItem(TAB_KEY) || "jouer"; }catch(error){}
   if(!ENTRIES.some(e => e[0] === tab)) tab = "jouer";
@@ -193,7 +194,9 @@
         ["Panier", "Les " + what + " mis" + (pharma ? "es" : "") + " de côté pour les revoir.", () => call("toggleReviewBasketPanel")],
         // collection : collection.js
         window.mtcOpenCollection && ["Collection", (pharma ? "Les substances" : "Les points") + " trouvé" + (pharma ? "es" : "s") + " dans les groupes, " + (pharma ? "classe par classe." : "canal par canal."), () => window.mtcOpenCollection()],
-        ["Série", "Les jours de jeu d’affilée, rappel quotidien : " + reminderState() + ".", () => { clickId("mtcDailyReminderButton"); render(); }, null, null, true]
+        ["Série", "Les jours de jeu d’affilée, rappel quotidien : " + reminderState() + ".", () => { clickId("mtcDailyReminderButton"); render(); }, null, null, true],
+        // appli Android seulement : l'heure du rappel
+        window.MTCAppNotifications && ["Heure du rappel", "À " + window.MTCAppNotifications.time().replace(":", " h ") + ", et le soir si ta série est en danger.", () => window.MTCAppNotifications.chooseTime(render)]
       ],
       reglages: [
         ["Affichage", "Thèmes de couleurs, son, prononciation.", openSettings],
@@ -487,15 +490,31 @@
     });
     return {ranges, areas};
   }
+  // extrait au-dessus d'une zone de texte : les LIGNES entières qui contiennent le mot (une entrée de liste se lit en entier),
+  // trois au plus ; « … » seulement pour une ligne très longue, coupée autour du mot
   function excerptHtml(text, hits){
     const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    return hits.slice(0, 3).map(([s, e]) => {
-      let a = Math.max(0, s - 70), b = Math.min(text.length, e + 70);
-      // l'extrait commence et finit sur des mots entiers
-      if(a > 0){ const sp = text.slice(a, s).search(/\s/); if(sp >= 0) a += sp + 1; }
-      if(b < text.length){ const sp = text.slice(e, b).search(/\s\S*$/); if(sp >= 0) b = e + sp; }
-      return (a > 0 ? "… " : "") + esc(text.slice(a, s)) + '<mark class="mtc-search-mark">' + esc(text.slice(s, e)) + "</mark>" + esc(text.slice(e, b)) + (b < text.length ? " …" : "");
+    const lines = [];
+    let pos = 0;
+    text.split("\n").forEach(l => { lines.push({a:pos, b:pos + l.length, t:l}); pos += l.length + 1; });
+    const parLigne = new Map();
+    hits.forEach(h => { const i = lines.findIndex(l => h[0] >= l.a && h[0] <= l.b); if(i >= 0){ if(!parLigne.has(i)) parLigne.set(i, []); parLigne.get(i).push(h); } });
+    const indices = [...parLigne.keys()].sort((x, y) => x - y);
+    const html = indices.slice(0, 3).map(i => {
+      const L = lines[i], hs = parLigne.get(i).filter(h => h[1] <= L.b).sort((x, y) => x[0] - y[0]);
+      let from = 0, to = L.t.length;
+      if(L.t.length > 260 && hs.length){                       // ligne très longue : une fenêtre autour du premier mot
+        from = Math.max(0, hs[0][0] - L.a - 110); to = Math.min(L.t.length, hs[0][1] - L.a + 110);
+        if(from > 0){ const sp = L.t.slice(from, hs[0][0] - L.a).search(/\s/); if(sp >= 0) from += sp + 1; }
+        if(to < L.t.length){ const sp = L.t.slice(hs[0][1] - L.a, to).search(/\s\S*$/); if(sp >= 0) to = hs[0][1] - L.a + sp; }
+      }
+      let out = "", at = from;
+      hs.forEach(h => { const s0 = h[0] - L.a, e0 = h[1] - L.a; if(s0 < at || e0 > to) return; out += esc(L.t.slice(at, s0)) + '<mark class="mtc-search-mark">' + esc(L.t.slice(s0, e0)) + "</mark>"; at = e0; });
+      out += esc(L.t.slice(at, to));
+      return (from > 0 ? "… " : "") + out + (to < L.t.length ? " …" : "");
     }).join("<br>");
+    const reste = indices.length - 3;
+    return html + (reste > 0 ? '<br><small style="opacity:.7">+ ' + reste + (reste > 1 ? " autres lignes" : " autre ligne") + " plus bas</small>" : "");
   }
   function highlightFiche(){
     const content = byId("pointPanelContent");

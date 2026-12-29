@@ -132,6 +132,7 @@
   // Onglet resté ouvert (même en arrière-plan) : rappel à partir de 19 h
   // (ou à l ouverture après 19 h) si on n a pas encore joué ce jour-là.
   function checkTimedReminder(){
+    if(window.MTCAppNotifications) return;   // dans l'appli Android, les rappels sont programmés par app-notifications.js
     if(!isEnabled()) return;
     const [h, m] = reminderTime().split(":").map(Number);
     const now = new Date();
@@ -146,6 +147,7 @@
     const wrapped = function(won){
       const result = original.apply(this, arguments);
       if(won) mirrorLastPlayedDateToIndexedDb();
+      if(window.MTCAppNotifications) setTimeout(window.MTCAppNotifications.reschedule, 400);
       return result;
     };
     wrapped.__dailyReminderWrapped = true;
@@ -153,6 +155,7 @@
   }
 
   async function registerPeriodicSync(){
+    if(window.MTCAppNotifications) return;
     try{
       if(!("serviceWorker" in navigator)) return;
       const registration = await navigator.serviceWorker.ready;
@@ -188,6 +191,19 @@
   async function toggleReminder(button, wanted){
     const turnOn = typeof wanted === "boolean" ? wanted : !isEnabled();
     if(turnOn === isEnabled()){ renderBellState(button); return; }
+    const APP = window.MTCAppNotifications;
+    if(APP){
+      // appli Android : permission du téléphone, puis notifications programmées d'avance
+      if(turnOn && !(await APP.requestPermission())){
+        alert("Autorise les notifications de l'appli dans les réglages du téléphone pour activer les rappels.");
+        renderBellState(button);
+        return;
+      }
+      setEnabled(turnOn);
+      APP.reschedule();
+      renderBellState(button);
+      return;
+    }
     if(turnOn){
       if(typeof Notification === "undefined"){
         alert("Les notifications ne sont pas prises en charge par ce navigateur.");
