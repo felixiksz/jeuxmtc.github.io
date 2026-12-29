@@ -124,10 +124,35 @@
     try{ if(typeof input.showPicker === "function") input.showPicker(); else input.click(); }catch(error){ input.click(); }
   }
 
-  window.MTCAppNotifications = {native: true, enabled, time, requestPermission, reschedule, chooseTime};
+  function timeLabel(){ const [h, m] = time().split(":").map(Number); return h + " h" + (m ? " " + pad(m) : ""); }
+  window.MTCAppNotifications = {native: true, enabled, time, timeLabel, requestPermission, reschedule, chooseTime};
+
+  // Au premier lancement de l'appli : proposer le rappel (même fenêtre que les autres messages du jeu)
+  const ASKED_KEY = "mtc_app_reminder_asked";
+  let askedThisSession = false;
+  function offerReminder(){
+    try{ if(enabled() || localStorage.getItem(ASKED_KEY) === "1" || askedThisSession) return; }catch(error){ return; }
+    if(document.getElementById("tourBox") || document.body.classList.contains("mtc-memo-open") || document.body.classList.contains("mtc-menu-loading")){ setTimeout(offerReminder, 8000); return; }
+    askedThisSession = true;
+    const overlay = document.createElement("div"); overlay.id = "tourOverlay";
+    const box = document.createElement("div"); box.id = "tourBox"; box.className = "progress-hint-box";
+    box.innerHTML = '<h3>Un rappel chaque jour ?</h3>' +
+      '<p>Une notification à ' + timeLabel() + ' pour ton entraînement du jour, et le soir si ta série est en danger. Tu peux changer l’heure ou l’arrêter dans le menu.</p>' +
+      '<div class="tour-actions"><button type="button" data-rappel="oui">Oui, activer</button><button type="button" data-rappel="plus-tard">Plus tard</button><button type="button" data-rappel="non">Non merci</button></div>';
+    document.body.appendChild(overlay); document.body.appendChild(box);
+    box.addEventListener("click", event => {
+      const b = event.target.closest && event.target.closest("[data-rappel]");
+      if(!b) return;
+      const choix = b.getAttribute("data-rappel");
+      box.remove(); overlay.remove();
+      if(choix !== "plus-tard"){ try{ localStorage.setItem(ASKED_KEY, "1"); }catch(error){} }
+      if(choix === "oui"){ const bell = document.getElementById("mtcDailyReminderButton"); if(bell) bell.click(); }
+    });
+  }
 
   function boot(){
     setTimeout(reschedule, 1500);
+    setTimeout(offerReminder, 5000);
     document.addEventListener("visibilitychange", () => { reschedule(); });
     const LN = plugin();
     if(LN && LN.addListener){

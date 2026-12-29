@@ -196,7 +196,7 @@
         window.mtcOpenCollection && ["Collection", (pharma ? "Les substances" : "Les points") + " trouvé" + (pharma ? "es" : "s") + " dans les groupes, " + (pharma ? "classe par classe." : "canal par canal."), () => window.mtcOpenCollection()],
         ["Série", "Les jours de jeu d’affilée, rappel quotidien : " + reminderState() + ".", () => { clickId("mtcDailyReminderButton"); render(); }, null, null, true],
         // appli Android seulement : l'heure du rappel
-        window.MTCAppNotifications && ["Heure du rappel", "À " + window.MTCAppNotifications.time().replace(":", " h ") + ", et le soir si ta série est en danger.", () => window.MTCAppNotifications.chooseTime(render)]
+        window.MTCAppNotifications && ["Heure du rappel", "À " + window.MTCAppNotifications.timeLabel() + ", et le soir si ta série est en danger.", () => window.MTCAppNotifications.chooseTime(render)]
       ],
       reglages: [
         ["Affichage", "Thèmes de couleurs, son, prononciation.", openSettings],
