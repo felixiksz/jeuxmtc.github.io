@@ -15,7 +15,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Masses (indurations, nodosités)"
     },
     "A9": {
-      "esprit": "diabete, toxine d'alcool, hepatite, \n\ntoux par double vide rn et P, \ndiarrhée chronique par vide de la Rt\ntranspi spontanée, \ninsomnie\npompe cardiaque\n\ndiabete, toxine alcool, hepatite, double vide rn et P, transpi spontanée, insomnie\n\ndiabete, toxine d'alcool, hepatite, \n\ntoux par double vide rn et P, \ndiarrhée chronique par vide de la Rt\ntranspi spontanée, \ninsomnie\npompe cardiaque"
+      "esprit": "diabete, toxine d'alcool, hepatite, \n\ntoux par double vide rn et P, \ndiarrhée chronique par vide de la Rt\ntranspi spontanée, \ninsomnie\npompe cardiaque\n\ndiabete, toxine alcool, hepatite, double vide rn et P, transpi spontanée, insomnie"
     },
     "CE4": {
       "esprit": "MUCOSITES — calmer esprit, favoriser intellect, chasser\nmucosités (toux, manies), abcés furoncles\ngan cao zhi yuan zhi: shen vide coeur sang, mucosités orifices, dysharmonie rein coeur\nmi zhi yuan zhi: Poumon calmer toux mucosités"
@@ -39,7 +39,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Stases de sang en général, \n\nDésordres gynécologiques (stase de sang)\n\nStase poitrine (sang, mucosités)"
     },
     "LD2": {
-      "esprit": "Constipation TOUS TABLEAUX\n\nConstipation (vide de sang/liquide, plénitude)\n\nConstipation TOUS TABLEAUX"
+      "esprit": "Constipation TOUS TABLEAUX\n\nConstipation (vide de sang/liquide, plénitude)"
     },
     "TY6": {
       "esprit": "Impuissance, enuresie, pertes, reproduction....Douleurs lombaires genoux, Vision, menace\navortement, meno metrorragies par vide rein foie ren mai, diarrhées, diabete vide yin, vitiligo"
@@ -51,7 +51,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Syndrome shào yáng, \n\nStagnation du qì du foie, \n\nAffaissement du qì de la rate"
     },
     "PF1": {
-      "esprit": "Vent chaleur externe, \nTête, yeux, gorge, peau (vent chaleur externe, chaleur interne)\n\nDémangeaisons par vent chaleur\n\nTête, gorge, peau (vent chaleur externe, chaleur interne)\n\nVent chaleur externe, \nTête, yeux, gorge, peau (vent chaleur externe, chaleur interne)\n\nDémangeaisons par vent chaleur"
+      "esprit": "Vent chaleur externe, \nTête, yeux, gorge, peau (vent chaleur externe, chaleur interne)\n\nDémangeaisons par vent chaleur\n\nTête, gorge, peau (vent chaleur externe, chaleur interne)"
     },
     "CS4": {
       "esprit": "Gorge (chaleur toxique et masse douloureuse), \n\nDermato (éruptions, inflammations, abcès toxiques)\n\nChaleur vide (poumon, estomac, reins)\n\nMucosités"
@@ -60,10 +60,10 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Maître absolu de la tonification du Qi\n\népuisement du Qi et des liquides\n\nyuan qi, shen"
     },
     "CSS2": {
-      "esprit": "Cœur\n\nShen\n\nStase de sang par chaleur \n\nChaleur du foie se propagant au cœur\n\nStases de sang (chaleur)\nCœur-esprit (chaleur)\n\nCœur\n\nShen\n\nStase de sang par chaleur \n\nChaleur du foie se propagant au cœur"
+      "esprit": "Cœur\n\nShen\n\nStase de sang par chaleur \n\nChaleur du foie se propagant au cœur\n\nStases de sang (chaleur)\nCœur-esprit (chaleur)"
     },
     "PT8": {
-      "esprit": "Libère la surface (vent/vent-froid externe)\nmucosités\nfait descendre le qi ni (vomissements)\ntoxicité\n\nPanacée pour les vomissements\n\nLibère la surface (vent/vent-froid externe)\nmucosités\nfait descendre le qi ni (vomissements)\ntoxicité"
+      "esprit": "Libère la surface (vent/vent-froid externe)\nmucosités\nfait descendre le qi ni (vomissements)\ntoxicité\n\nPanacée pour les vomissements"
     },
     "NY3": {
       "esprit": "Nourrit le Yin et ancre le Yang — Clarifie la chaleur vide, ramolli le dur et les nodules"
@@ -102,7 +102,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Humidité (foyer central)\nMenace de fausse couche (stagnation de qi)"
     },
     "AF8": {
-      "esprit": "Cas graves et symptômes tenaces \nVent du foie (toutes causes sauf vide de sang)\nObstructions bi (vent humidité)\nOpisthotonos\n\nVent (toutes causes sauf vide de sang)\n\nCas graves et symptômes tenaces \nVent du foie (toutes causes sauf vide de sang)\nObstructions bi (vent humidité)\nOpisthotonos"
+      "esprit": "Cas graves et symptômes tenaces \nVent du foie (toutes causes sauf vide de sang)\nObstructions bi (vent humidité)\nOpisthotonos\n\nVent (toutes causes sauf vide de sang)"
     },
     "RQ4": {
       "esprit": "Stagnation du qi dans le système digestif et intestinal (Rt, E, GI\nF, VB)"
@@ -129,7 +129,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Vent (clarifie la chaleur)\nRamollissement des masses et obstructions\nChaleur et nouure dans la vessie"
     },
     "CF4": {
-      "esprit": "Clarifie la chaleur (couche du qi, poumon, yang ming, \n\nEngendre les liquides, \n\n!! Arrête la soif\n\nDiabète\n\nClarifie la chaleur (couche du qi, poumon, estomac)\n\nClarifie la chaleur (couche du qi, poumon, yang ming, \n\nEngendre les liquides, \n\n!! Arrête la soif\n\nDiabète"
+      "esprit": "Clarifie la chaleur (couche du qi, poumon, yang ming, \n\nEngendre les liquides, \n\n!! Arrête la soif\n\nDiabète\n\nClarifie la chaleur (couche du qi, poumon, estomac)"
     },
     "CT3": {
       "esprit": "Maladies de la chaleur (tous les stades)\nPeau, gorge, gros intestin (chaleur toxique)"
@@ -144,7 +144,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Œdème et mucosités-yīn (foyer supérieur avec action plus\nmodérée que gān suì)"
     },
     "CF3": {
-      "esprit": "chaleur couche du qi, poumon, yang ming\n\nPurge le feu\n\nSi présence de sueurs abondantes \n\nCalme la dysphorie\n\nClarifie la chaleur (couche du qi, poumon, estomac)\nPurge le feu (poumon, estomac)\n\nchaleur couche du qi, poumon, yang ming\n\nPurge le feu\n\nSi présence de sueurs abondantes \n\nCalme la dysphorie"
+      "esprit": "chaleur couche du qi, poumon, yang ming\n\nPurge le feu\n\nSi présence de sueurs abondantes \n\nCalme la dysphorie\n\nClarifie la chaleur (couche du qi, poumon, estomac)\nPurge le feu (poumon, estomac)"
     },
     "NY1": {
       "esprit": "Tonifie le Yin du Poumon et favorise les liquides — Nourrit le Yin de l'Estomac, clarifie la chaleur du coeur, calme le shen"
@@ -195,7 +195,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "VIDE — nourrir coeur, calmer shen: insomnie, memoire\nsursauts, palpitations, transpirations nocturnes — constipation secheresse vide sang yin\nsheng: constipation secheresse\nshuang (dégraissée): coeur vide yin sang\nattention selles molles, abondances mucosités"
     },
     "CSS5": {
-      "esprit": "Troubles gynéco \nPar stase de sang et/ou vide de sang\n\nStase de sang avec vide de sang\n\nTroubles gynéco \nPar stase de sang et/ou vide de sang"
+      "esprit": "Troubles gynéco \nPar stase de sang et/ou vide de sang\n\nStase de sang avec vide de sang"
     },
     "AF10": {
       "esprit": "Chaleur (cœur et foie)\nAgitation shen\nInsomnie \nTroubles oculaires par chaleur"
@@ -213,7 +213,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Humidité (foyer central)\nVomissements\n(Canicule)"
     },
     "AS3": {
-      "esprit": "Saignements par chaleur des 3 foyers,  \nlésion des liquides\n\nchaleur dans le sang\n\nSaignements par chaleur, lésion des liquides\n\nSaignements par chaleur des 3 foyers,  \nlésion des liquides\n\nchaleur dans le sang"
+      "esprit": "Saignements par chaleur des 3 foyers,  \nlésion des liquides\n\nchaleur dans le sang\n\nSaignements par chaleur, lésion des liquides"
     },
     "CSS9": {
       "esprit": "Stases de sang (douleurs, traumatismes, régénération tissulaire)"
@@ -237,7 +237,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Tonique du yin et du yáng a la fois\n\nSaignement par RM et Chong Mai non affermies"
     },
     "CHU3": {
-      "esprit": "Chaleur humidité (action générale et plus, particulièrement foyer supérieur),\n\nSyndrome Shaoyang avec alternance fièvre/frissons, \n\nCanicule, \n\nMenace d'avortement\n\nSaignement par chaleur\n\nClarifie la chaleur, assèche l'humidité (action générale et plus\n\nChaleur humidité (action générale et plus, particulièrement foyer supérieur),\n\nSyndrome Shaoyang avec alternance fièvre/frissons, \n\nCanicule, \n\nMenace d'avortement\n\nSaignement par chaleur"
+      "esprit": "Chaleur humidité (action générale et plus, particulièrement foyer supérieur),\n\nSyndrome Shaoyang avec alternance fièvre/frissons, \n\nCanicule, \n\nMenace d'avortement\n\nSaignement par chaleur\n\nClarifie la chaleur, assèche l'humidité (action générale et plus"
     },
     "CT1": {
       "esprit": "Chaleur Yang Ming \nDiarrhée, dysenterie, troubles cutanés (humidité\nchaleur/chaleur toxique)"
@@ -306,10 +306,10 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Stases de sang, Poumon et gros intestin, Constipation (vide de sang), Abcès pulmonaire / intestinale \nchaleur+stase"
     },
     "CS2": {
-      "esprit": "Tous tableaux de chaleur vide ou plénitude avec ou sans stase \nLésions cutanées par chaleur dans le sang! Abcès ext ou int \nMénopause\n\nChaleur du sang avec stase de sang\n\nTous tableaux de chaleur vide ou plénitude avec ou sans stase \nLésions cutanées par chaleur dans le sang! Abcès ext ou int \nMénopause"
+      "esprit": "Tous tableaux de chaleur vide ou plénitude avec ou sans stase \nLésions cutanées par chaleur dans le sang! Abcès ext ou int \nMénopause\n\nChaleur du sang avec stase de sang"
     },
     "PT1": {
-      "esprit": "- Maux de tête, \n- Dentalgie (vent froid externe) \ndouleurs et vent externe: sous forme sheng pour les douleurs,\nsauté au jaune: axe assécher l'humidité\n- Leucorrhées (sauté au jaune)\n\nMaux de tête, de dents (vent froid externe)\n\n- Maux de tête, \n- Dentalgie (vent froid externe) \ndouleurs et vent externe: sous forme sheng pour les douleurs,\nsauté au jaune: axe assécher l'humidité\n- Leucorrhées (sauté au jaune)"
+      "esprit": "- Maux de tête, \n- Dentalgie (vent froid externe) \ndouleurs et vent externe: sous forme sheng pour les douleurs,\nsauté au jaune: axe assécher l'humidité\n- Leucorrhées (sauté au jaune)\n\nMaux de tête, de dents (vent froid externe)"
     },
     "TS3": {
       "esprit": "Vide de sang/yin\nHémorragies (chaleur vide)"
@@ -318,13 +318,13 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Urine, sperme, vision"
     },
     "AS12": {
-      "esprit": "Saignements par chaleur\nInflammations, gonflement cutanées par chaleur toxique\n\nInflammations cutanées par chaleur toxique\n\nSaignements par chaleur\nInflammations, gonflement cutanées par chaleur toxique"
+      "esprit": "Saignements par chaleur\nInflammations, gonflement cutanées par chaleur toxique\n\nInflammations cutanées par chaleur toxique"
     },
     "CE2": {
       "esprit": "SURPRESSION — stagnation foie (colere, insomnie, depression) -\nblessures gonflements stase de sang — abcés (+poumon) inflammations cutanées int et ext"
     },
     "CV2": {
-      "esprit": "maladies infectueux (palud, covid)\n\nconsomption des liquides par attaque chaleur externe, \n\nUrticaire, eczéma (en externe), \n\nPaludisme avec alternance fièvre/frissons, \n\nCanicule, \n\nJaunisse (humidité chaleur F/VB ou Rt/E)\n\nLésion des liquides (chaleur)\n\nmaladies infectueux (palud, covid)\n\nconsomption des liquides par attaque chaleur externe, \n\nUrticaire, eczéma (en externe), \n\nPaludisme avec alternance fièvre/frissons, \n\nCanicule, \n\nJaunisse (humidité chaleur F/VB ou Rt/E)"
+      "esprit": "maladies infectueux (palud, covid)\n\nconsomption des liquides par attaque chaleur externe, \n\nUrticaire, eczéma (en externe), \n\nPaludisme avec alternance fièvre/frissons, \n\nCanicule, \n\nJaunisse (humidité chaleur F/VB ou Rt/E)\n\nLésion des liquides (chaleur)"
     },
     "CSS8": {
       "esprit": "Conduit la chaleur vers le bas du corps \n\nDouleurs dans le bas du corps (stases de sang, vide du foie et, des reins), \n\nDouleurs gynéco, post-partum \n\nHémorragies dans le haut du corps (chaleur)"
@@ -333,13 +333,13 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Sang (vide, stase, chaleur)\nHyperactivité du yang du foie avec vide de yin du foie"
     },
     "AS1": {
-      "esprit": "= armoise moxa\nSaignements par vide de yáng de la Rt\n\nFroid vide du foyer inférieur (avec ou sans humidité)\ndouleur par froid\nfait aussi circuler\n\nSaignements par froid-vide\n\n= armoise moxa\nSaignements par vide de yáng de la Rt\n\nFroid vide du foyer inférieur (avec ou sans humidité)\ndouleur par froid\nfait aussi circuler"
+      "esprit": "= armoise moxa\nSaignements par vide de yáng de la Rt\n\nFroid vide du foyer inférieur (avec ou sans humidité)\ndouleur par froid\nfait aussi circuler\n\nSaignements par froid-vide"
     },
     "RQ8": {
       "esprit": "Stagnation de qi (foyer central et inférieur) avec chaleur\nCasse le qi et les masses"
     },
     "A3": {
-      "esprit": "shen, pompe cardiaque, \n\nastringence des intestins: diarrhee!\n\nshen, pompe cardiaque, diarree\n\nshen, pompe cardiaque, \n\nastringence des intestins: diarrhee!"
+      "esprit": "shen, pompe cardiaque, \n\nastringence des intestins: diarrhee!\n\nshen, pompe cardiaque, diarree"
     },
     "AH1": {
       "esprit": "Humidité dans le foyer central (mobilisation du qi)"
@@ -360,22 +360,22 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Stases de sang (traumatismes, régénération tissulaire)\n\nAbcès cutanée douloureux"
     },
     "CF7": {
-      "esprit": "Clarifie la chaleur / feu (couche du qi, cœur, foie, estomac), \n\nJaunisse (chaleur humidité VB), \n\nSyndrome lin (chaleur humidité vessie)\n\nYeux\nFievre eleve, agitation\n\nClarifie la chaleur (couche du qi)\nClarifie la chaleur/feu (cœur, foie, estomac)\n\nClarifie la chaleur / feu (couche du qi, cœur, foie, estomac), \n\nJaunisse (chaleur humidité VB), \n\nSyndrome lin (chaleur humidité vessie)\n\nYeux\nFievre eleve, agitation"
+      "esprit": "Clarifie la chaleur / feu (couche du qi, cœur, foie, estomac), \n\nJaunisse (chaleur humidité VB), \n\nSyndrome lin (chaleur humidité vessie)\n\nYeux\nFievre eleve, agitation\n\nClarifie la chaleur (couche du qi)\nClarifie la chaleur/feu (cœur, foie, estomac)"
     },
     "TE10": {
       "esprit": "fievre de l'aprem\npervers qui reste coincé\nconvalescence"
     },
     "VH5": {
-      "esprit": "Obstructions bi par vent humidité (surtout membres supérieurs)\n\noedemes (général ou membres sup.)\n\nObstructions bi par vent humidité (plus particulièrement les\n\nObstructions bi par vent humidité (surtout membres supérieurs)\n\noedemes (général ou membres sup.)"
+      "esprit": "Obstructions bi par vent humidité (surtout membres supérieurs)\n\noedemes (général ou membres sup.)\n\nObstructions bi par vent humidité (plus particulièrement les"
     },
     "CT2": {
-      "esprit": "Tout chaleur toxique int/ext\nGorge, tête, visage, dents \n\nVs grippe ou autre virus épidémie grippale\n\nGorge, tête, visage (chaleur toxique)\n\nTout chaleur toxique int/ext\nGorge, tête, visage, dents \n\nVs grippe ou autre virus épidémie grippale"
+      "esprit": "Tout chaleur toxique int/ext\nGorge, tête, visage, dents \n\nVs grippe ou autre virus épidémie grippale\n\nGorge, tête, visage (chaleur toxique)"
     },
     "PE2": {
       "esprit": "Œdème et mucosités-yīn (foyers supérieur et médian)"
     },
     "CV1": {
-      "esprit": "Chaleur vide de yin et de sang, \n\nSaignement par chaleur danse sang,\n\nRéaction allergique dermato\n\nValorisation des os \n\nChaleur dans le sang \n\nFièvre nocturne et fraîcheur du mâtin\n\nVide de yin par malnutrition de l'enfant\n\nSaignements (chaleur du sang)\nToux (chaleur du poumon)\n\nChaleur vide de yin et de sang, \n\nSaignement par chaleur danse sang,\n\nRéaction allergique dermato\n\nValorisation des os \n\nChaleur dans le sang \n\nFièvre nocturne et fraîcheur du mâtin\n\nVide de yin par malnutrition de l'enfant"
+      "esprit": "Chaleur vide de yin et de sang, \n\nSaignement par chaleur danse sang,\n\nRéaction allergique dermato\n\nValorisation des os \n\nChaleur dans le sang \n\nFièvre nocturne et fraîcheur du mâtin\n\nVide de yin par malnutrition de l'enfant\n\nSaignements (chaleur du sang)\nToux (chaleur du poumon)"
     },
     "FD1": {
       "esprit": "stagnation d'aliments\ndissout\nlithiases / calculs renaux et biliaires"
@@ -402,7 +402,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Humidité dans tout le corps"
     },
     "AS11": {
-      "esprit": "Saignements (passe partout)\n\nDysenterie, diarrhée chroniques\n\nSaignements (tous types de tableaux pathologiques)\n\nSaignements (passe partout)\n\nDysenterie, diarrhée chroniques"
+      "esprit": "Saignements (passe partout)\n\nDysenterie, diarrhée chroniques\n\nSaignements (tous types de tableaux pathologiques)"
     },
     "TY7": {
       "esprit": "Tendons, os, coups, blessures, menace avortement, pertes urines sperme"
@@ -411,7 +411,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Nourrit le Yin des Reins pour solidifier les os, arrête le saignement"
     },
     "PT11": {
-      "esprit": "Débouche le nez\n\nDouleurs dentaires\n\nMaux de tete\n\nCongestion nasale (vent froid externe ou autre)\n\nDébouche le nez\n\nDouleurs dentaires\n\nMaux de tete"
+      "esprit": "Débouche le nez\n\nDouleurs dentaires\n\nMaux de tete\n\nCongestion nasale (vent froid externe ou autre)"
     },
     "TTD9": {
       "esprit": "Toux (mucosités froid et/ou humidité)\nMucosités vent\nAssèche l’humidité, transforme les mucosités, expulse le vent, arrête les spasmes.\nForme crue : vent / mucosités vent / convulsions.\nPréparé bái fán + shēng jiāng : humidité et mucosités.\nPréparé avec bile : mucosités chaleur."
@@ -420,7 +420,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Dermatoses (chaleur du sang),\n\nBrûlures"
     },
     "CHU2": {
-      "esprit": "Chaleur humidité (action générale et plus, particulièrement système digestif), \n\n!! Clarifie le feu (cœur, esto, foie)\n\nDrainer la voie du feu pour qu'il puisse rejoindre l'eau\n\nClarifie la chaleur, assèche l'humidité (action générale et plus\nClarifie le feu (cœur, foie)\n\nChaleur humidité (action générale et plus, particulièrement système digestif), \n\n!! Clarifie le feu (cœur, esto, foie)\n\nDrainer la voie du feu pour qu'il puisse rejoindre l'eau"
+      "esprit": "Chaleur humidité (action générale et plus, particulièrement système digestif), \n\n!! Clarifie le feu (cœur, esto, foie)\n\nDrainer la voie du feu pour qu'il puisse rejoindre l'eau\n\nClarifie la chaleur, assèche l'humidité (action générale et plus\nClarifie le feu (cœur, foie)"
     },
     "V1": {
       "esprit": "éliminer des produits toxiques ou aliments qui stagnent ou un excés de médicaments ingérés par exemples"
@@ -435,7 +435,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Leucorrhées"
     },
     "CSS13": {
-      "esprit": "Stases de sang avec chaleur\n\nDouleur post-partum, gynéco, œdèmes \n\nDiurétique\n\nStases de sang, gynécologie, œdèmes avec chaleur\n\nStases de sang avec chaleur\n\nDouleur post-partum, gynéco, œdèmes \n\nDiurétique"
+      "esprit": "Stases de sang avec chaleur\n\nDouleur post-partum, gynéco, œdèmes \n\nDiurétique\n\nStases de sang, gynécologie, œdèmes avec chaleur"
     },
     "PT13": {
       "esprit": "LIBERE PAS LE BIAO\n\nNausée pendant la grossesse\n\nHarmonise F-E"
@@ -444,7 +444,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Amène les liquides + douceur\nneutralise toxines"
     },
     "AS7": {
-      "esprit": "Saignements par vide yáng de la Rt\n\nDouleur abdominale, diarrhée par \nfroid-vide (foyer inférieur)\n\nSaignements par froid-vide\n\nSaignements par vide yáng de la Rt\n\nDouleur abdominale, diarrhée par \nfroid-vide (foyer inférieur)"
+      "esprit": "Saignements par vide yáng de la Rt\n\nDouleur abdominale, diarrhée par \nfroid-vide (foyer inférieur)\n\nSaignements par froid-vide"
     },
     "PT2": {
       "esprit": "Congestion nasale (vent froid externe ou autre)\n\nDouleurs (vent froid humidité)\nRhinite chronique / allergique"
@@ -453,7 +453,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "vide de qi et du sang\ntai yin\nplutot vide de yin\nginseng des pauvres\ntypologie : essoufflement\nballonnement, peu d’appétit\nfatigue, conjonctives pâles\nlangue pâle, fine, indentée"
     },
     "VH2": {
-      "esprit": "Nourrit le foie\n\nHumidité (obstructions bi, foyer médian) , contractures et spasmes des tendons\n\noedeme et lourdeur des membres inférieurs\n\nHumidité (obstructions bi, foyer médian) accompagnée de\n\nNourrit le foie\n\nHumidité (obstructions bi, foyer médian) , contractures et spasmes des tendons\n\noedeme et lourdeur des membres inférieurs"
+      "esprit": "Nourrit le foie\n\nHumidité (obstructions bi, foyer médian) , contractures et spasmes des tendons\n\noedeme et lourdeur des membres inférieurs\n\nHumidité (obstructions bi, foyer médian) accompagnée de"
     },
     "TS5": {
       "esprit": "Syndromes de vide de qi de la rate et de sang du cœur"
@@ -471,7 +471,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Saignements par chaleur plénitude ou vide (poumon, estomac)"
     },
     "CSS1": {
-      "esprit": "très utilisé pour faire circuler le sang et éliminer les stases, remède clé des céphalées et du cerveau (séquelles d’AVC, hémiplégie, engourdissement), syndromes d’obstruction avec douleurs articulaires.\nGynéco\nDermato\n\nStases de sang en général\nCéphalées, cerveau (stase de sang)\nObstructions bì (vent froid humidité)\n\ntrès utilisé pour faire circuler le sang et éliminer les stases, remède clé des céphalées et du cerveau (séquelles d’AVC, hémiplégie, engourdissement), syndromes d’obstruction avec douleurs articulaires.\nGynéco\nDermato"
+      "esprit": "très utilisé pour faire circuler le sang et éliminer les stases, remède clé des céphalées et du cerveau (séquelles d’AVC, hémiplégie, engourdissement), syndromes d’obstruction avec douleurs articulaires.\nGynéco\nDermato\n\nStases de sang en général\nCéphalées, cerveau (stase de sang)\nObstructions bì (vent froid humidité)"
     },
     "RQ5": {
       "esprit": "Hoquet"
@@ -516,7 +516,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Humidité chaleur (urines, selles, peau)\n\nCanicule (pervers humidité chaleur)\n\ncystite lame de rasoire"
     },
     "PT12": {
-      "esprit": "Vend froid externe\navec ou sans stagnation de qì (poitrine, système digestif)\n\nNausée pendant la grossesse\n\nVend froid externe avec stagnation de qì (poitrine, système\n\nVend froid externe\navec ou sans stagnation de qì (poitrine, système digestif)\n\nNausée pendant la grossesse"
+      "esprit": "Vend froid externe\navec ou sans stagnation de qì (poitrine, système digestif)\n\nNausée pendant la grossesse\n\nVend froid externe avec stagnation de qì (poitrine, système"
     },
     "CSS14": {
       "esprit": "Douleur RTL, \n\ngynécologie (stagnation de qi et stase de sang, avec chaleur), \n\nHémorragies (chaleur avec ou sans stase), \n\nIctère yang (humidité chaleur F/VB)\n\nChaleur du cœur qui agite \n\nChaleur couche du sang \n\nStase+surpr.qi.F"
@@ -525,7 +525,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "harmonise ttlmonde\ntoxine\ngorge\ncoeur\nspasme"
     },
     "LD1": {
-      "esprit": "Constipation (vide de sang/yin)\n\nConstipation (vide de sang/liquide)\n\nConstipation (vide de sang/yin)"
+      "esprit": "Constipation (vide de sang/yin)\n\nConstipation (vide de sang/liquide)"
     },
     "TY5": {
       "esprit": "Vide yang reins, jing, sang, membres inf lombes, constipation secheresse gi (produit humide)"
@@ -555,7 +555,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Surface avec démangeaisons (vent, vent froid ou vent chaleur\n\nexterne)\n\nArrête les saignements"
     },
     "CHU1": {
-      "esprit": "Chaleur humidité, (surtout foyer inférieur), Gynéco, Pieds et genoux gonflés, \nInflammations cutanées\n\nClarifie la chaleur, assèche l'humidité (surtout foyer inférieur)\n\nChaleur humidité, (surtout foyer inférieur), Gynéco, Pieds et genoux gonflés, \nInflammations cutanées"
+      "esprit": "Chaleur humidité, (surtout foyer inférieur), Gynéco, Pieds et genoux gonflés, \nInflammations cutanées\n\nClarifie la chaleur, assèche l'humidité (surtout foyer inférieur)"
     },
     "AS10": {
       "esprit": "Saignements avec stase de sang\nBlessures traumatiques avec stase de sang\nhémostatique"
@@ -567,10 +567,10 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Toux sèche (vide de yin du poumon)"
     },
     "PT10": {
-      "esprit": "Vent-froid pendant la canicule..\n\"la ma huang de l'été\"\n\nOedemes\n\nLibere biao, harmonise le centre et transforme l'humidité\n\nVent froid en surface et canicule interne\n\nVent-froid pendant la canicule..\n\"la ma huang de l'été\"\n\nOedemes\n\nLibere biao, harmonise le centre et transforme l'humidité"
+      "esprit": "Vent-froid pendant la canicule..\n\"la ma huang de l'été\"\n\nOedemes\n\nLibere biao, harmonise le centre et transforme l'humidité\n\nVent froid en surface et canicule interne"
     },
     "TE1": {
-      "esprit": "humidité + vide de rate\nmenace d'avortement, leucorrhée, sialorrhée\nTypologie Bai Zhu: teint pâle\njaunâtre, terne +\npoches sous les yeux surtout les matins\n\nmenace d'avortement, leicorhée, sialorhée\npoches sous les yeux surtout les mtains\n\nhumidité + vide de rate\nmenace d'avortement, leucorrhée, sialorrhée\nTypologie Bai Zhu: teint pâle\njaunâtre, terne +\npoches sous les yeux surtout les matins"
+      "esprit": "humidité + vide de rate\nmenace d'avortement, leucorrhée, sialorrhée\nTypologie Bai Zhu: teint pâle\njaunâtre, terne +\npoches sous les yeux surtout les matins"
     },
     "TTD8": {
       "esprit": "Douleur de la gorge, enrouement (chaleur plénitude ou vide)"
@@ -612,7 +612,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Excés alimentaire (notamment minéraux, métaux)\n\nAméliore l'assimilation des aliments\n\nAide á digerer si VB retirée"
     },
     "CF6": {
-      "esprit": "Clarifie la chaleur PLEN/VIDE (couche du qi, poumon, esto, reins), \n\nEngendre les liquides, \n\nHumidifie les intestins\n\nToux sèche, dyspnée vide de yin\n\nConstipation vide de yin\n\nClarifie la chaleur (couche du qi, poumon, estomac, reins)\n\nClarifie la chaleur PLEN/VIDE (couche du qi, poumon, esto, reins), \n\nEngendre les liquides, \n\nHumidifie les intestins\n\nToux sèche, dyspnée vide de yin\n\nConstipation vide de yin"
+      "esprit": "Clarifie la chaleur PLEN/VIDE (couche du qi, poumon, esto, reins), \n\nEngendre les liquides, \n\nHumidifie les intestins\n\nToux sèche, dyspnée vide de yin\n\nConstipation vide de yin\n\nClarifie la chaleur (couche du qi, poumon, estomac, reins)"
     },
     "OO1": {
       "esprit": "Perte de connaissance (obstruction de chaleur)"
@@ -621,7 +621,7 @@ window.MTC_FICHE_CORRECTIONS = {
       "esprit": "Système digestif, vésicule biliaire (mucosités chaleur)"
     },
     "PF8": {
-      "esprit": "Chaleur toxine (vent chaleur externe, yáng míng), \n\nStade initial des éruptions \n\nEffondrement du qì de la rate\n\nStade initial des maladies éruptives\n\nChaleur toxine (vent chaleur externe, yáng míng), \n\nStade initial des éruptions \n\nEffondrement du qì de la rate"
+      "esprit": "Chaleur toxine (vent chaleur externe, yáng míng), \n\nStade initial des éruptions \n\nEffondrement du qì de la rate\n\nStade initial des maladies éruptives"
     },
     "VH4": {
       "esprit": "Obstructions bi par vent humidité sur terrain de vide\n\nlombes et genoux\n\nsoutient la grossesse (limite les fausses couches)\n\nhypertension par vide F et Rn"
