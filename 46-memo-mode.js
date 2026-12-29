@@ -30,6 +30,7 @@
   // niveaux au curseur : 4, 8, 12, 16 paires, puis 16 paires sans couleurs d'aide ; 5 erreurs possibles
   const MEMO_LEVELS = [{n:4, label:"4 paires"}, {n:8, label:"8 paires"}, {n:12, label:"12 paires"}, {n:16, label:"16 paires"}, {n:16, label:"16 paires, sans couleurs d’aide", noEasy:true}];
   const MEMO_MAX_ERRORS = 5;
+  const WAVE = 4;   // paires à l'écran en même temps : tout tient sans défiler
   (function(){
     if(!GAMI || document.getElementById("mtcMemoGamiStyle")) return;
     const st = document.createElement("style"); st.id = "mtcMemoGamiStyle";
@@ -416,6 +417,8 @@
     else startMemoGame(state.pairs);
   }
   function renderSynthPrompt(missingPairs, editing){
+    content().classList.remove("mtc-memo-v");
+    state.sheetOpen = false;
     state.hasSession = true;
     state.phase = "prep";
     saveSession();
@@ -548,29 +551,47 @@
     const title = pair.classLabel ? ' title="' + escapeHtml(pair.classLabel) + '"' : "";
     return ' style="--memo-easy-color:' + color + '" data-easy-key="' + escapeHtml(pair.classKey) + '"' + title;
   }
+  // vague en cours : les quatre premières paires, dans l'ordre du tirage, dont une au moins reste à trouver
+  function waveInfo(){
+    const all = state.visiblePairs, total = Math.max(1, Math.ceil(all.length / WAVE));
+    let k = 0;
+    while(k < total - 1 && all.slice(k * WAVE, k * WAVE + WAVE).every(pair => state.matched.has(pair.id))) k++;
+    return {k, total, pairs: all.slice(k * WAVE, k * WAVE + WAVE)};
+  }
+  const ICON_REGLAGES = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
   function renderMemoGame(){
     document.body.classList.remove("mtc-memo-prep-open");
     state.phase = "game";
     assignEasyColors(state.pairs);
-    const hintButton = isPharma() ? '<button type="button" data-memo-action="hint" class="secondary memo-hint-button">Astuce</button>' : '';
+    const hintButton = isPharma() ? '<button type="button" data-memo-action="hint" class="mtc-memo-hint-button">Astuce</button>' : '';
     const lv = memoLevel(), noEasy = GAMI && MEMO_LEVELS[lv].noEasy;
     if(noEasy) state.easyMode = false;
     const easyActive = state.easyMode ? " is-active" : "";
-    content().innerHTML = headerHtml("Mémo", "") +
-      (GAMI ? '<div class="mtc-memo-levels"><span>facile</span><input type="range" id="mtcMemoLevel" min="0" max="' + (MEMO_LEVELS.length - 1) + '" step="1" value="' + lv + '" aria-label="Niveau"><span>difficile</span>' +
-        '<b id="mtcMemoLevelTxt">Niveau ' + (lv + 1) + " · " + MEMO_LEVELS[lv].label + "</b></div>" : "") +
-      '<div class="mtc-memo-toolbar">' +
-        '<span id="mtcMemoScore">0/' + state.visiblePairs.length + ' · 0 essai</span>' +
-        (GAMI ? '<span id="mtcMemoHearts" class="mtc-memo-hearts" title="Erreurs possibles"></span><span id="mtcMemoCombo" class="mtc-memo-combo" aria-live="polite"></span>' : "") +
-        hintButton +
-        (noEasy ? "" : '<button type="button" data-memo-action="toggle-easy" class="secondary memo-easy-button' + easyActive + '" aria-pressed="' + (state.easyMode ? 'true' : 'false') + '">MODE FACILE</button>') +
-        '<span id="mtcMemoHint" class="mtc-memo-hint" aria-live="polite"></span>' +
+    content().classList.add("mtc-memo-v");
+    content().innerHTML =
+      '<div class="mtc-memo-header mtc-memo-bar">' +
+        '<h2>Mémo</h2>' +
+        '<button type="button" class="mtc-memo-gear" data-memo-action="settings" aria-label="Réglages du mémo" aria-expanded="' + (state.sheetOpen ? "true" : "false") + '">' + ICON_REGLAGES + '</button>' +
+        '<button type="button" class="mtc-memo-close" data-memo-action="close" aria-label="Fermer le mémo">×</button>' +
       '</div>' +
+      '<div class="mtc-memo-progress"><span id="mtcMemoDots" class="mtc-memo-dots" aria-hidden="true"></span>' +
+        (GAMI ? '<span id="mtcMemoCombo" class="mtc-memo-combo" aria-live="polite"></span><span id="mtcMemoHearts" class="mtc-memo-hearts" title="Erreurs possibles"></span>' : "") + '</div>' +
+      '<div class="mtc-memo-toolbar"><span id="mtcMemoScore"></span></div>' +
+      '<span id="mtcMemoHint" class="mtc-memo-hint" aria-live="polite"></span>' +
       '<div id="mtcMemoBoard"></div>' +
-      '<div class="mtc-memo-actions bottom">' +
-        '<button type="button" data-memo-action="restart">Rejouer le mémo</button>' +
-        '<button type="button" data-memo-action="close" class="secondary">Retour à la grille</button>' +
-        '<button type="button" data-memo-action="edit-synth" class="secondary memo-edit-synth">' + (isPharma() ? "Synthèses" : "Localisations") + '</button>' +
+      '<details class="mtc-memo-found-zone"><summary class="mtc-memo-found-title" id="mtcMemoFoundTitle">Paires trouvées</summary>' +
+        '<div id="mtcMemoFoundPairs" class="mtc-memo-found-pairs">' + renderFoundPairs() + '</div></details>' +
+      (hintButton ? '<div class="mtc-memo-thumb">' + hintButton + '</div>' : "") +
+      '<div class="mtc-memo-backdrop" data-memo-action="settings"' + (state.sheetOpen ? "" : " hidden") + '></div>' +
+      '<div class="mtc-memo-sheet" id="mtcMemoSheet"' + (state.sheetOpen ? "" : " hidden") + ' role="dialog" aria-label="Réglages du mémo">' +
+        (GAMI ? '<div class="mtc-memo-levels"><span>facile</span><input type="range" id="mtcMemoLevel" min="0" max="' + (MEMO_LEVELS.length - 1) + '" step="1" value="' + lv + '" aria-label="Niveau"><span>difficile</span></div>' +
+          '<b id="mtcMemoLevelTxt" class="mtc-memo-level-txt">Niveau ' + (lv + 1) + " · " + MEMO_LEVELS[lv].label + "</b>" : "") +
+        '<div class="mtc-memo-sheet-actions">' +
+          (noEasy ? "" : '<button type="button" data-memo-action="toggle-easy" class="secondary memo-easy-button' + easyActive + '" aria-pressed="' + (state.easyMode ? 'true' : 'false') + '">Mode facile</button>') +
+          '<button type="button" data-memo-action="restart">Rejouer</button>' +
+          '<button type="button" data-memo-action="edit-synth" class="secondary memo-edit-synth">' + (isPharma() ? "Synthèses" : "Localisations") + '</button>' +
+          '<button type="button" data-memo-action="close" class="secondary">Retour à la grille</button>' +
+        '</div>' +
       '</div>';
     renderColumnsBoard();
     updateScore();
@@ -578,8 +599,15 @@
     const slider = byId("mtcMemoLevel");
     if(slider){
       slider.addEventListener("input", () => { const v = +slider.value; byId("mtcMemoLevelTxt").textContent = "Niveau " + (v + 1) + " · " + MEMO_LEVELS[v].label; });
-      slider.addEventListener("change", () => { try{ localStorage.setItem("mtc_memo_level", String(+slider.value)); }catch(e){} restartMemo(); });
+      slider.addEventListener("change", () => { try{ localStorage.setItem("mtc_memo_level", String(+slider.value)); }catch(e){} state.sheetOpen = false; restartMemo(); });
     }
+  }
+  function toggleSheet(){
+    state.sheetOpen = !state.sheetOpen;
+    const sheet = byId("mtcMemoSheet"), back = content().querySelector(".mtc-memo-backdrop"), gear = content().querySelector(".mtc-memo-gear");
+    if(sheet) sheet.hidden = !state.sheetOpen;
+    if(back) back.hidden = !state.sheetOpen;
+    if(gear) gear.setAttribute("aria-expanded", state.sheetOpen ? "true" : "false");
   }
   function summaryContentHtml(pair){
     if(pair.summaryImage){
@@ -600,7 +628,7 @@
   function renderColumnsBoard(){
     const board = byId("mtcMemoBoard");
     if(!board) return;
-    const unmatched = state.visiblePairs.filter(pair => !state.matched.has(pair.id));
+    const unmatched = waveInfo().pairs.filter(pair => !state.matched.has(pair.id));
     const names = shuffle(unmatched);
     const summaries = shuffle(unmatched);
     board.innerHTML =
@@ -612,10 +640,6 @@
         '<div class="mtc-memo-col memo-summaries-col" aria-label="Synthèses">' + summaries.map(pair => (
           '<button type="button" class="mtc-memo-item memo-summary' + (pair.summaryImage ? " has-image" : "") + easyClass(pair) + '"' + easyAttrs(pair) + ' data-id="' + escapeHtml(pair.id) + '" data-summary-label="' + escapeHtml(pair.summaryLabel || "info") + '">' + summaryContentHtml(pair) + '</button>'
         )).join("") + '</div>' +
-      '</div>' +
-      '<div class="mtc-memo-found-zone" aria-live="polite">' +
-        '<div class="mtc-memo-found-title">Paires trouvées</div>' +
-        '<div id="mtcMemoFoundPairs" class="mtc-memo-found-pairs">' + renderFoundPairs() + '</div>' +
       '</div>';
   }
   function showMemoBravo(){
@@ -623,13 +647,19 @@
     if(!board || byId("mtcMemoWin")) return;
     // ✦ selon les erreurs : aucune ✦✦✦, 1 ou 2 ✦✦, 3 ou 4 ✦
     const e = state.errors || 0, stars = GAMI ? (e === 0 ? "✦✦✦" : e <= 2 ? "✦✦" : "✦") : "";
+    const found = document.querySelector(".mtc-memo-found-zone"); if(found) found.open = true;
     board.insertAdjacentHTML("beforebegin", '<div id="mtcMemoWin" class="game-over-title bravo-punch mtc-memo-win">BRAVO !' + (stars ? '<span class="mtc-memo-stars">' + stars + "</span>" : "") + "</div>");
     if(GAMI && window.mtcFinale) window.mtcFinale("Mémo terminé", e === 0 ? "sans aucune erreur" : e + " erreur" + (e > 1 ? "s" : ""), {etoiles:stars});
     else if(GAMI && window.mtcCelebrate) window.mtcCelebrate(2);
   }
   function updateScore(){
     const score = byId("mtcMemoScore");
-    if(score) score.textContent = state.matched.size + "/" + state.visiblePairs.length + " · " + state.attempts + (state.attempts > 1 ? " essais" : " essai");
+    const wave = waveInfo();
+    if(score) score.textContent = (wave.total > 1 ? "Vague " + (wave.k + 1) + " sur " + wave.total + " · " : "") + state.matched.size + "/" + state.visiblePairs.length + " · " + state.attempts + (state.attempts > 1 ? " essais" : " essai");
+    const dots = byId("mtcMemoDots");
+    if(dots) dots.innerHTML = state.visiblePairs.map((pair, i) => '<i class="' + (i < state.matched.size ? "f" : "") + (i > 0 && i % WAVE === 0 ? " sep" : "") + '"></i>').join("");
+    const foundTitle = byId("mtcMemoFoundTitle");
+    if(foundTitle) foundTitle.textContent = "Paires trouvées" + (state.matched.size ? " (" + state.matched.size + ")" : "");
     const hearts = byId("mtcMemoHearts");
     if(hearts){ const left = Math.max(0, MEMO_MAX_ERRORS - (state.errors || 0)); hearts.textContent = "♥".repeat(left) + "♡".repeat(MEMO_MAX_ERRORS - left); }
     if(state.matched.size === state.visiblePairs.length && state.visiblePairs.length){
@@ -712,6 +742,10 @@
     state.selectedSummary = null;
     updateScore();
     saveSession();
+    // la vague est finie : la suivante prend la place (après le temps de voir la dernière paire partir)
+    if(state.matched.size < state.visiblePairs.length && !waveInfo().pairs.some(pair => !state.matched.has(pair.id) && document.querySelector('.mtc-memo-item[data-id="' + (window.CSS && CSS.escape ? CSS.escape(pair.id) : pair.id) + '"]'))){
+      window.setTimeout(() => { renderColumnsBoard(); updateScore(); }, 450);
+    }
   }
   function restartMemo(){
     state.visiblePairs = pickVisible(state.pairs);
@@ -722,6 +756,7 @@
     state.foundPairs = [];
     state.selectedName = null;
     state.selectedSummary = null;
+    state.sheetOpen = false;
     resetMemoHint(null);
     clearSession();
     saveSession();
@@ -743,6 +778,7 @@
     else if(action === "edit-synth") editSyntheses();
     else if(action === "hint") revealMemoHint();
     else if(action === "toggle-easy") toggleEasyMode();
+    else if(action === "settings") toggleSheet();
     else if(action === "open") openMemo();
   }
   function ensureMemoButton(){
