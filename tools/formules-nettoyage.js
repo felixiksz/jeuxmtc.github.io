@@ -29,7 +29,8 @@ const REPLACE = [
   [/traitée dans (les prescriptions)/g, "classée dans $1"],
   [/, non détaillée dans ce document/g, ""],
   [/(^|\n|; |\. )Note( additionnelle| générale)? : (\S)/g, (m, a, b, c) => a + c.toUpperCase()],
-  [/ — note : /g, " ; "]
+  [/ — note : /g, " ; "],
+  [/([Rr])óu guì/g, "$1òu guì"]
 ];
 
 function cleanText(s){
